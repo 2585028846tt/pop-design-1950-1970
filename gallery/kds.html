@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>波普设计 · 知识蒸馏工作台 KDS</title>
+<style>
+:root{
+  --bg:#05080f; --bg2:#080d18; --panel:rgba(11,18,32,.86); --panel2:rgba(15,23,42,.72);
+  --line:rgba(56,189,248,.16); --line2:rgba(148,163,184,.14);
+  --cyan:#22d3ee; --cyan2:#00e5ff; --blue:#60a5fa; --violet:#a855f7;
+  --green:#34d399; --pink:#f472b6; --amber:#fbbf24; --rose:#fb7185; --sky:#38bdf8; --slate:#94a3b8;
+  --txt:#cbd5e1; --txt2:#7c8da6; --title:#e8f1fb;
+  --mono:"SF Mono","JetBrains Mono",Consolas,"Microsoft YaHei",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--mono); color:var(--txt); background:var(--bg);
+  background-image:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(34,211,238,.10),transparent 60%),
+                   radial-gradient(ellipse 60% 50% at 90% 110%,rgba(168,85,247,.07),transparent 60%),
+                   linear-gradient(rgba(56,189,248,.035) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(56,189,248,.035) 1px,transparent 1px);
+  background-size:auto,auto,32px 32px,32px 32px;
+  font-size:13px; line-height:1.5; overflow:hidden;
+}
+.app{display:flex;flex-direction:column;height:100vh}
+
+/* ============ TOP BAR ============ */
+.topbar{height:58px;flex:none;display:flex;align-items:center;gap:18px;
+  padding:0 22px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(9,15,26,.96),rgba(7,11,20,.92));
+  box-shadow:0 6px 26px rgba(0,0,0,.45);position:relative;z-index:20}
+.logo{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#22d3ee,#3b82f6);color:#04121c;font-weight:900;font-size:13px;
+  box-shadow:0 0 18px rgba(34,211,238,.55),inset 0 0 8px rgba(255,255,255,.35)}
+.brand{display:flex;flex-direction:column;line-height:1.15;margin-right:8px}
+.brand b{font-size:15px;color:var(--title);letter-spacing:.5px}
+.brand span{font-size:9px;color:var(--txt2);letter-spacing:2.4px}
+.nav{display:flex;height:100%;align-items:stretch;gap:2px;margin-left:auto}
+.nav a{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:88px;
+  padding:0 12px;color:var(--txt2);text-decoration:none;cursor:pointer;position:relative;transition:.18s}
+.nav a .cn{font-size:13px;font-weight:600}
+.nav a .en{font-size:8px;letter-spacing:2px;margin-top:2px}
+.nav a:hover{color:var(--txt)}
+.nav a.active{color:var(--cyan2);text-shadow:0 0 12px rgba(34,211,238,.5)}
+.nav a.active::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;
+  background:var(--cyan2);box-shadow:0 0 12px var(--cyan2);border-radius:2px}
+
+/* ============ STAT BAR ============ */
+.statbar{height:38px;flex:none;display:flex;align-items:center;gap:10px;padding:0 22px;
+  border-bottom:1px solid var(--line2);background:rgba(6,11,20,.7);font-size:11px}
+.statbar .tag{display:inline-flex;align-items:center;gap:6px;color:var(--txt2)}
+.statbar .tag b{color:var(--cyan2);font-size:14px;font-weight:800;text-shadow:0 0 10px rgba(34,211,238,.45)}
+.statbar .sep{width:1px;height:14px;background:var(--line2)}
+.statbar .chip{padding:2px 9px;border:1px solid var(--line);border-radius:5px;color:var(--cyan);
+  background:rgba(34,211,238,.06)}
+.statbar .right{margin-left:auto;color:var(--txt2);font-size:10px;letter-spacing:1px}
+
+/* ============ MAIN ============ */
+main{flex:1;position:relative;min-height:0}
+.page{position:absolute;inset:0;display:none}
+.page.active{display:flex}
+
+/* ---------- GRAPH PAGE ---------- */
+.filterpanel{width:214px;flex:none;border-right:1px solid var(--line2);
+  background:linear-gradient(180deg,rgba(9,15,26,.7),rgba(6,11,20,.5));
+  padding:16px 12px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.filterpanel h4{font-size:10px;letter-spacing:2px;color:var(--txt2);font-weight:600;
+  margin:2px 6px 10px;text-transform:uppercase}
+.search{width:100%;padding:8px 10px;border-radius:7px;border:1px solid var(--line);
+  background:rgba(2,6,14,.8);color:var(--txt);font-family:var(--mono);font-size:12px;outline:none;margin-bottom:8px}
+.search:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(34,211,238,.12)}
+.search::placeholder{color:#4b5b70}
+.ftype{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;cursor:pointer;
+  border:1px solid transparent;transition:.15s;color:var(--txt)}
+.ftype:hover{background:rgba(56,189,248,.07)}
+.ftype.active{background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.4);
+  box-shadow:inset 0 0 14px rgba(34,211,238,.08)}
+.ftype .dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 9px currentColor}
+.ftype .nm{flex:1;font-size:12px}
+.ftype .num{font-size:10px;color:var(--txt2);background:rgba(148,163,184,.12);
+  padding:1px 6px;border-radius:4px;min-width:22px;text-align:center}
+.ftype.active .num{color:var(--cyan2)}
+.filterpanel .hint{margin-top:auto;font-size:9px;color:#48586e;line-height:1.7;border-top:1px solid var(--line2);padding-top:10px}
+
+.grapharea{flex:1;position:relative;min-width:0;overflow:hidden}
+.grapharea .glabel{position:absolute;top:14px;left:18px;z-index:5;font-size:10px;letter-spacing:2.2px;
+  color:var(--cyan);pointer-events:none;text-shadow:0 0 10px rgba(34,211,238,.4)}
+.grapharea .glabel small{display:block;color:var(--txt2);letter-spacing:1px;margin-top:4px;font-size:9px}
+.graphbtns{position:absolute;top:12px;right:14px;z-index:6;display:flex;gap:6px}
+.graphbtns button{width:30px;height:30px;border-radius:7px;border:1px solid var(--line);
+  background:rgba(8,14,26,.85);color:var(--cyan);cursor:pointer;font-size:15px;line-height:1}
+.graphbtns button:hover{background:rgba(34,211,238,.14)}
+#graphSvg{width:100%;height:100%;display:block;cursor:grab}
+#graphSvg:active{cursor:grabbing}
+.node-label{font-size:9px;fill:#dbeafe;paint-order:stroke;stroke:rgba(3,7,15,.9);stroke-width:2.4px;
+  pointer-events:none;font-family:var(--mono)}
+.edge{stroke:rgba(94,180,220,.20);stroke-width:1;transition:stroke .15s,stroke-width .15s}
+.edge.pending{stroke:rgba(168,85,247,.28);stroke-dasharray:4 3}
+.edge.hot{stroke:rgba(34,211,238,.85);stroke-width:2;filter:drop-shadow(0 0 4px rgba(34,211,238,.8))}
+.node{cursor:pointer;transition:opacity .15s}
+.node circle.core{stroke-width:1.2}
+.node circle.halo{opacity:.22}
+.node.dim{opacity:.12}
+.node.hot circle.core{stroke:#fff;stroke-width:2}
+.legend{position:absolute;left:14px;bottom:12px;z-index:5;display:flex;gap:12px;flex-wrap:wrap;
+  font-size:9px;color:var(--txt2);pointer-events:none}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;box-shadow:0 0 6px currentColor}
+.timeline{position:absolute;right:16px;bottom:12px;z-index:5;width:230px}
+.timeline .tl-top{display:flex;justify-content:space-between;font-size:9px;color:var(--txt2);margin-bottom:4px}
+.timeline .tl-bar{height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(34,211,238,.5),rgba(168,85,247,.5));position:relative}
+.timeline .tl-bar::after{content:"";position:absolute;right:0;top:-3px;width:9px;height:9px;border-radius:50%;
+  background:var(--cyan2);box-shadow:0 0 10px var(--cyan2)}
+.timeline .tl-ticks{display:flex;justify-content:space-between;font-size:8px;color:#4b5b70;margin-top:4px}
+
+/* ---------- DETAIL DRAWER ---------- */
+.drawer{position:absolute;top:0;right:0;bottom:0;width:330px;z-index:15;
+  background:linear-gradient(180deg,rgba(9,15,27,.98),rgba(6,10,19,.98));
+  border-left:1px solid var(--line);box-shadow:-14px 0 40px rgba(0,0,0,.55);
+  transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  padding:18px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.drawer.open{transform:translateX(0)}
+.drawer .dx{position:absolute;top:12px;right:14px;cursor:pointer;color:var(--txt2);font-size:18px}
+.drawer .k-id{font-size:10px;color:var(--cyan);letter-spacing:1.5px}
+.drawer h3{font-size:15px;color:var(--title);line-height:1.45}
+.drawer .badges{display:flex;gap:6px;flex-wrap:wrap}
+.drawer .badge{font-size:9px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);color:var(--cyan)}
+.drawer .badge.st{border-color:rgba(52,211,153,.4);color:var(--green)}
+.drawer .sect{font-size:10px;letter-spacing:1.5px;color:var(--txt2);border-bottom:1px solid var(--line2);padding-bottom:5px}
+.rel{display:flex;gap:7px;align-items:flex-start;font-size:11px;padding:5px 0;border-bottom:1px dashed rgba(148,163,184,.08)}
+.rel .pv{color:var(--violet);font-size:9px;min-width:88px;word-break:break-all}
+.rel .rv{color:var(--txt);flex:1}
+.rel .ar{color:var(--txt2)}
+.drawer .filelink{font-size:10px;color:var(--sky);text-decoration:none;word-break:break-all;border:1px solid var(--line);
+  padding:8px;border-radius:6px;background:rgba(56,189,248,.05)}
+.drawer .filelink:hover{background:rgba(56,189,248,.14)}
+
+/* ---------- OVERVIEW ---------- */
+.scrollpage{width:100%;overflow:auto;padding:26px 30px}
+.kcards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kcard{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px 18px;
+  position:relative;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.kcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--cyan));box-shadow:0 0 14px var(--c,var(--cyan))}
+.kcard .v{font-size:30px;font-weight:800;color:var(--title);line-height:1;text-shadow:0 0 18px rgba(34,211,238,.25)}
+.kcard .l{font-size:10px;color:var(--txt2);letter-spacing:1.5px;margin-top:8px}
+.kcard .e{font-size:9px;color:#46566c;margin-top:4px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px}
+.box h3{font-size:12px;color:var(--title);margin-bottom:14px;letter-spacing:.5px}
+.box h3 small{color:var(--txt2);font-size:9px;letter-spacing:2px;margin-left:8px}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:11px}
+.bar .nm{width:78px;color:var(--txt2);flex:none}
+.bar .track{flex:1;height:7px;border-radius:4px;background:rgba(148,163,184,.10);overflow:hidden}
+.bar .fill{height:100%;border-radius:4px;box-shadow:0 0 8px currentColor}
+.bar .vv{width:26px;text-align:right;color:var(--txt);font-size:10px}
+.split{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:10px 0 16px;background:rgba(148,163,184,.1)}
+.split span{height:100%}
+
+/* ---------- WORKFLOW ---------- */
+.wf{width:100%;overflow:auto;padding:26px 30px}
+.wf-head{font-size:14px;color:var(--title);margin-bottom:4px}
+.wf-sub{font-size:9px;color:var(--txt2);letter-spacing:2px;margin-bottom:22px}
+.wf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:start;min-width:960px}
+.wf-col{display:flex;flex-direction:column;gap:12px;position:relative}
+.wf-col>h4{font-size:10px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;
+  border-bottom:1px solid var(--line);padding-bottom:8px}
+.wfcard{background:var(--panel2);border:1px solid var(--line);border-radius:8px;overflow:hidden;
+  box-shadow:0 6px 20px rgba(0,0,0,.3);position:relative}
+.wfcard .h{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;
+  font-size:10px;font-weight:700;letter-spacing:.5px;border-bottom:1px solid rgba(148,163,184,.12)}
+.wfcard .h .done{font-size:8px;padding:1px 6px;border-radius:4px;background:rgba(52,211,153,.14);color:var(--green)}
+.wfcard .body{padding:8px 10px;display:flex;flex-direction:column;gap:4px;font-size:10px}
+.wfcard .row{display:flex;justify-content:space-between;gap:8px}
+.wfcard .row .k{color:var(--txt2)}
+.wfcard .row .val{color:#bfe9f5;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wfcard.green .h{background:linear-gradient(90deg,rgba(52,211,153,.18),transparent);color:var(--green)}
+.wfcard.blue .h{background:linear-gradient(90deg,rgba(96,165,250,.18),transparent);color:var(--blue)}
+.wfcard.violet .h{background:linear-gradient(90deg,rgba(168,85,247,.20),transparent);color:#c9a5fb}
+.wfcard.cyan .h{background:linear-gradient(90deg,rgba(34,211,238,.18),transparent);color:var(--cyan)}
+.wfcard.pink .h{background:linear-gradient(90deg,rgba(244,114,182,.18),transparent);color:var(--pink)}
+.bus{background:rgba(2,6,14,.6);border:1px dashed rgba(56,189,248,.3);border-radius:8px;padding:8px}
+.bus .bt{font-size:9px;color:var(--cyan);letter-spacing:1px;margin-bottom:6px}
+.bus .field{font-size:9px;color:var(--txt2);display:flex;justify-content:space-between;padding:2px 4px;
+  border-bottom:1px solid rgba(148,163,184,.07)}
+.wf-foot{margin-top:22px;font-size:9px;color:#46566c;letter-spacing:1.5px;border-top:1px solid var(--line2);padding-top:12px}
+
+/* ---------- ARCHIVE / STRUCTURE ---------- */
+.arch{width:100%;overflow:auto;padding:26px 30px}
+.arch h2{font-size:16px;color:var(--title)}
+.arch .sub{font-size:9px;color:var(--txt2);letter-spacing:2.5px;margin-bottom:18px}
+.caps{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.cap{padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:rgba(34,211,238,.06);
+  color:var(--cyan);font-size:12px;font-weight:700;box-shadow:inset 0 0 12px rgba(34,211,238,.06)}
+.cap small{font-size:9px;color:var(--txt2);margin-left:5px;font-weight:400}
+.arrow{color:var(--txt2);font-size:14px}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--violet);
+  border-radius:8px;padding:12px 16px;font-size:11px;color:var(--txt);margin-bottom:20px;line-height:1.8}
+.domain{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin-bottom:14px}
+.domain h3{font-size:14px;color:var(--title)}
+.domain .did{font-size:9px;color:var(--cyan);letter-spacing:1.5px;margin:4px 0 12px}
+.tier{margin:10px 0 4px;padding-left:12px;border-left:2px solid rgba(168,85,247,.4)}
+.tier .tt{font-size:12px;color:#d8b4fe;font-weight:700}
+.tier .td{font-size:10px;color:var(--txt2);margin:3px 0 8px}
+.pills{display:flex;gap:7px;flex-wrap:wrap}
+.pill{font-size:10px;padding:4px 10px;border-radius:20px;border:1px solid var(--line);background:rgba(148,163,184,.06);color:var(--txt)}
+.pill i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;box-shadow:0 0 6px currentColor}
+
+/* footer */
+.footbar{height:24px;flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;border-top:1px solid var(--line2);background:rgba(5,9,16,.9);
+  font-size:9px;color:#3f4f64;letter-spacing:1px}
+.footbar .live{color:var(--green)}
+.footbar .live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 8px var(--green);margin-right:5px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:rgba(255,255,255,.02)}
+::-webkit-scrollbar-thumb{background:rgba(56,189,248,.22);border-radius:4px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="logo">KDS</div>
+    <div class="brand"><b>波普设计 知识蒸馏工作台</b><span>KNOWLEDGE DISTILLATION · v1.0</span></div>
+    <nav class="nav">
+      <a data-page="overview"><span class="cn">总览</span><span class="en">OVERVIEW</span></a>
+      <a data-page="graph" class="active"><span class="cn">知识图谱</span><span class="en">GRAPH</span></a>
+      <a data-page="workflow"><span class="cn">运行工作流</span><span class="en">WORKFLOW</span></a>
+      <a data-page="archive"><span class="cn">运行记录</span><span class="en">ARCHIVE</span></a>
+    </nav>
+  </header>
+
+  <div class="statbar">
+    <span class="tag">节点 <b id="s-ku">82</b></span><span class="sep"></span>
+    <span class="tag">关系 <b id="s-rel">65</b></span><span class="sep"></span>
+    <span class="tag">待证 <b id="s-pend" style="color:var(--violet)">27</b></span><span class="sep"></span>
+    <span class="chip">全部类型</span>
+    <span class="right" id="s-topic">波普设计的视觉语言与形式转译（1950—1970）</span>
+  </div>
+
+  <main>
+
+    <!-- GRAPH -->
+    <section class="page active" id="page-graph">
+      <aside class="filterpanel">
+        <h4>Knowledge Unit Types · 知识元类型</h4>
+        <input class="search" id="search" placeholder="搜索知识元 / Search…">
+        <div id="filters"></div>
+        <div class="hint">拖拽节点 · 滚轮缩放 · 点击查看详情<br>悬停高亮关联 · 左侧按类型筛选</div>
+      </aside>
+      <div class="grapharea" id="grapharea">
+        <div class="glabel">SCATTER · FORCE-DIRECTED · LIVE<small>知识元语义网络 / 力导向散点</small></div>
+        <div class="graphbtns">
+          <button id="zoomIn" title="放大">＋</button>
+          <button id="zoomOut" title="缩小">－</button>
+          <button id="reset" title="重置视图">⟲</button>
+        </div>
+        <svg id="graphSvg"><defs>
+          <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs><g id="viewport"><g id="edges"></g><g id="nodes"></g></g></svg>
+        <div class="legend" id="legend"></div>
+        <div class="timeline">
+          <div class="tl-top"><span>专题时段</span><span>1950—1970</span></div>
+          <div class="tl-bar"></div>
+          <div class="tl-ticks"><span>1950</span><span>1957</span><span>1960</span><span>1965</span><span>1970</span></div>
+        </div>
+        <aside class="drawer" id="drawer"><span class="dx" id="dx">×</span><div id="drawerBody"></div></aside>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="page" id="page-overview"><div class="scrollpage">
+      <div class="kcards" id="kcards"></div>
+      <div class="panels">
+        <div class="box"><h3>知识元类型分布<small>BY TYPE</small></h3><div id="barsType"></div></div>
+        <div class="box"><h3>关系谓词分布<small>BY PREDICATE</small></h3><div id="barsPred"></div></div>
+        <div class="box"><h3>证据状态<small>BY EVIDENCE STATUS</small></h3><div id="barsStatus"></div></div>
+        <div class="box"><h3>关系状态构成<small>RELATION STATUS</small></h3><div id="relSplit"></div>
+          <div style="font-size:10px;color:var(--txt2);line-height:1.9">
+            <div><b style="color:var(--cyan)">正式关系</b>：来源可直接支撑，进入图谱与统计。</div>
+            <div><b style="color:var(--violet)">待证关系</b>：语义相关但缺一手直证，不进正式计数，留池待核。</div>
+            <div style="margin-top:8px;color:#46566c">证据状态为脚本按规则派生，非人工填写；OCR 来源上限 partially_verified。</div>
+          </div>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- WORKFLOW -->
+    <section class="page" id="page-workflow"><div class="wf">
+      <div class="wf-head">运行时状态工作流</div>
+      <div class="wf-sub">KNOWLEDGE BASE DRIVEN · 24 SOURCES / 82 KU / 65 RELATIONS</div>
+      <div class="wf-grid">
+        <div class="wf-col">
+          <h4>01 · Input State / 输入状态</h4>
+          <div class="wfcard green"><div class="h"><span>INPUT · USER QUERY</span><span class="done">00</span></div>
+            <div class="body"><div class="row"><span class="k">intent</span><span class="val">knowledge_query</span></div>
+            <div class="row"><span class="k">hot_char</span><span class="val">20</span></div>
+            <div class="row"><span class="k">history</span><span class="val">0</span></div>
+            <div class="row"><span class="k">clarity</span><span class="val">high</span></div></div></div>
+          <div class="wfcard green"><div class="h"><span>INPUT · CORPUS</span><span class="done">01</span></div>
+            <div class="body"><div class="row"><span class="k">documents</span><span class="val">29</span></div>
+            <div class="row"><span class="k">units</span><span class="val">82</span></div>
+            <div class="row"><span class="k">relations</span><span class="val">65</span></div>
+            <div class="row"><span class="k">section</span><span class="val">pop-design-kb</span></div></div></div>
+          <div class="wfcard green"><div class="h"><span>INPUT · TOOLS</span><span class="done">02</span></div>
+            <div class="body"><div class="row"><span class="k">available</span><span class="val">3</span></div>
+            <div class="row"><span class="k">permissions</span><span class="val">0622</span></div>
+            <div class="row"><span class="k">authorized</span><span class="val">true</span></div></div></div>
+          <div class="wfcard green"><div class="h"><span>INPUT · POLICY</span><span class="done">03</span></div>
+            <div class="body"><div class="row"><span class="k">risk_confidence</span><span class="val">0.05</span></div>
+            <div class="row"><span class="k">evidence_rule</span><span class="val">source_backed</span></div>
+            <div class="row"><span class="k">status_review</span><span class="val">forced</span></div></div></div>
+          <div class="wfcard green"><div class="h"><span>INPUT · ENVIRONMENT</span><span class="done">04</span></div>
+            <div class="body"><div class="row"><span class="k">locale</span><span class="val">zh-CN</span></div>
+            <div class="row"><span class="k">built_at</span><span class="val">2026-12-09</span></div>
+            <div class="row"><span class="k">git_commit</span><span class="val">live</span></div></div></div>
+        </div>
+        <div class="wf-col">
+          <h4>02 · State Bus / 状态总线</h4>
+          <div class="bus"><div class="bt">STATE BUS · 状态字段总线</div>
+            <div class="field"><span>query</span><span>obj</span></div>
+            <div class="field"><span>ctx</span><span>obj</span></div>
+            <div class="field"><span>terms</span><span>82</span></div>
+            <div class="field"><span>links</span><span>65</span></div>
+            <div class="field"><span>pending</span><span>27</span></div>
+            <div class="field"><span>policy</span><span>obj</span></div>
+            <div class="field"><span>sources</span><span>29</span></div>
+            <div class="field"><span>tools</span><span>arr</span></div>
+            <div class="field"><span>locale</span><span>zh-CN</span></div>
+            <div class="field"><span>status</span><span>obj</span></div>
+            <div class="field"><span>trace</span><span>arr</span></div>
+            <div class="field"><span>constraints</span><span>arr</span></div>
+            <div class="field"><span>evidence</span><span>obj</span></div>
+            <div class="field"><span>result</span><span>null</span></div>
+            <div style="font-size:8px;color:#3f4f64;margin-top:8px">18 FIELDS</div>
+          </div>
+        </div>
+        <div class="wf-col">
+          <h4>03 · Interpret / 解释决策</h4>
+          <div class="wfcard blue"><div class="h"><span>Q · CLASSIFY INTENT</span><span class="done">05</span></div>
+            <div class="body"><div class="row"><span class="k">intent</span><span class="val">knowledge_query</span></div>
+            <div class="row"><span class="k">top_degree</span><span class="val">22</span></div>
+            <div class="row"><span class="k">candidates</span><span class="val">46</span></div>
+            <div class="row"><span class="k">state</span><span class="val">disambiguated</span></div></div></div>
+          <div class="wfcard violet"><div class="h"><span>Q · SELECT STRATEGY</span><span class="done">07</span></div>
+            <div class="body"><div class="row"><span class="k">selected</span><span class="val">distill→graph→verify</span></div>
+            <div class="row"><span class="k">confidence</span><span class="val">high</span></div>
+            <div class="row"><span class="k">tool_steps</span><span class="val">5</span></div>
+            <div class="row"><span class="k">tool_use</span><span class="val">true</span></div></div></div>
+          <div class="wfcard cyan"><div class="h"><span>GATE · SAFETY</span><span class="done">08</span></div>
+            <div class="body"><div class="row"><span class="k">risk_score</span><span class="val">0</span></div>
+            <div class="row"><span class="k">bell_threshold</span><span class="val">0.85</span></div>
+            <div class="row"><span class="k">allow</span><span class="val">false</span></div>
+            <div class="row"><span class="k">version_req</span><span class="val">true</span></div></div></div>
+          <div class="wfcard cyan"><div class="h"><span>PLAN · EXECUTE</span><span class="done">09</span></div>
+            <div class="body"><div class="row"><span class="k">plan_steps</span><span class="val">5</span></div>
+            <div class="row"><span class="k">current</span><span class="val">1</span></div>
+            <div class="row"><span class="k">commands</span><span class="val">3</span></div>
+            <div class="row"><span class="k">topics</span><span class="val">0</span></div></div></div>
+        </div>
+        <div class="wf-col">
+          <h4>04 · Execute / 执行输出</h4>
+          <div class="wfcard pink"><div class="h"><span>RETRIEVE</span><span class="done">10</span></div>
+            <div class="body"><div class="row"><span class="k">top_k</span><span class="val">8</span></div>
+            <div class="row"><span class="k">method</span><span class="val">semantic</span></div>
+            <div class="row"><span class="k">filters</span><span class="val">type</span></div>
+            <div class="row"><span class="k">docs</span><span class="val">29</span></div></div></div>
+          <div class="wfcard blue"><div class="h"><span>SCORE → RANK</span><span class="done">11</span></div>
+            <div class="body"><div class="row"><span class="k">confidence</span><span class="val">high</span></div>
+            <div class="row"><span class="k">evidence_weight</span><span class="val">0.7</span></div>
+            <div class="row"><span class="k">rerank</span><span class="val">true</span></div>
+            <div class="row"><span class="k">coverage</span><span class="val">full</span></div></div></div>
+          <div class="wfcard violet"><div class="h"><span>GATE · TOOLS</span><span class="done">12</span></div>
+            <div class="body"><div class="row"><span class="k">relations</span><span class="val">65</span></div>
+            <div class="row"><span class="k">budget_exceeds</span><span class="val">false</span></div>
+            <div class="row"><span class="k">threshold</span><span class="val">0.7</span></div>
+            <div class="row"><span class="k">allowed</span><span class="val">false</span></div></div></div>
+          <div class="wfcard violet"><div class="h"><span>LLM → GENERATE</span><span class="done">13</span></div>
+            <div class="body"><div class="row"><span class="k">progress</span><span class="val">0/1</span></div>
+            <div class="row"><span class="k">tools_written</span><span class="val">false</span></div>
+            <div class="row"><span class="k">draft</span><span class="val">No-model</span></div>
+            <div class="row"><span class="k">state</span><span class="val">idle</span></div></div></div>
+        </div>
+      </div>
+      <div class="wf-foot">KDS · POP DESIGN · 语义提炼 Agent / 机械派生 scripts/build.py　｜　Agent 做语义，脚本做机械</div>
+    </div></section>
+
+    <!-- ARCHIVE -->
+    <section class="page" id="page-archive"><div class="arch">
+      <h2>知识结构</h2><div class="sub">KU → TOPIC → THEME → DIMENSION → DOMAIN</div>
+      <div class="caps" id="caps"></div>
+      <div class="note">结构由知识元语义发现，多对多网状：一个知识元可属于多个 Topic；层级权重交叉，不是排他树。点（节点）越大表示连接度越高。</div>
+      <div id="domains"></div>
+    </div></section>
+
+  </main>
+
+  <footer class="footbar">
+    <span>KDS · POP DESIGN · 语义提炼 Agent / 机械派生 scripts/build.py</span>
+    <span class="live"><i></i>LIVE · 82 KU · 65 RELATIONS · 29 SOURCES</span>
+  </footer>
+</div>
+
+<script>
+const DATA = {"meta":{"topic":"波普设计的视觉语言与形式转译（1950—1970）","ku_count":82,"relation_count":65,"pending_count":27,"source_count":29},"stats":{"by_type":{"event":3,"institution":5,"person":17,"place":5,"procedure":4,"archive":3,"publication":9,"term":22,"work":14},"by_status":{"source_backed":72,"externally_verified":8,"partially_verified":2},"by_predicate":{"created_by":7,"located_at":11,"instantiates":11,"uses_procedure":3,"introduced_by":5,"derived_from":9,"author_of":4,"has_subject":5,"cited_by":1,"predecessor_of":2,"successor_of":1,"operationalizes":1,"variant_of":2,"operationalized_by":1,"exemplified_by":2},"relation_status":{"formal":65,"pending":27}},"nodes":[{"id":"KU-E001","label":"1986年'波普热'（1986 'Pop Heat' in China）","type":"event","status":"source_backed","file":"03-knowledge/units/events/KU-E001__1986-pop-heat-in-china.md"},{"id":"KU-E002","label":"1985 年劳森伯格中国巡展（1985 Rauschenberg China tour）","type":"event","status":"source_backed","file":"03-knowledge/units/events/KU-E002__1985-rauschenberg-china-tour.md"},{"id":"KU-E003","label":"波普对抽象表现主义的反叛（Pop's revolt against Abstract Expressionism）","type":"event","status":"source_backed","file":"03-knowledge/units/events/KU-E003__pop-s-revolt-against-abstract-expressionism.md"},{"id":"KU-I001","label":"纽约现代艺术博物馆（The Museum of Modern Art (MoMA)）","type":"institution","status":"externally_verified","file":"03-knowledge/units/institutions/KU-I001__the-museum-of-modern-art-moma.md"},{"id":"KU-I002","label":"独立小组（The Independent Group）","type":"institution","status":"source_backed","file":"03-knowledge/units/institutions/KU-I002__the-independent-group.md"},{"id":"KU-I003","label":"包豪斯（Bauhaus）","type":"institution","status":"source_backed","file":"03-knowledge/units/institutions/KU-I003__bauhaus.md"},{"id":"KU-I004","label":"乌尔姆学院（Ulm School of Design）","type":"institution","status":"source_backed","file":"03-knowledge/units/institutions/KU-I004__ulm-school-of-design.md"},{"id":"KU-I005","label":"建筑电讯派（Archigram）","type":"institution","status":"source_backed","file":"03-knowledge/units/institutions/KU-I005__archigram.md"},{"id":"KU-P001","label":"安迪·沃霍尔（Andy Warhol）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P001__andy-warhol.md"},{"id":"KU-P002","label":"理查德·汉密尔顿（Richard Hamilton）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P002__richard-hamilton.md"},{"id":"KU-P003","label":"劳伦斯·阿洛维（Lawrence Alloway）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P003__lawrence-alloway.md"},{"id":"KU-P004","label":"托马斯·克洛（Thomas Crow）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P004__thomas-crow.md"},{"id":"KU-P005","label":"让·鲍德里亚（Jean Baudrillard）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P005__jean-baudrillard.md"},{"id":"KU-P006","label":"马塞尔·杜尚（Marcel Duchamp）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P006__marcel-duchamp.md"},{"id":"KU-P007","label":"苏珊·桑塔格（Susan Sontag）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P007__susan-sontag.md"},{"id":"KU-P008","label":"克莱门特·格林伯格（Clement Greenberg）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P008__clement-greenberg.md"},{"id":"KU-P009","label":"贾斯帕·约翰斯（Jasper Johns）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P009__jasper-johns.md"},{"id":"KU-P010","label":"杰夫·昆斯（Jeff Koons）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P010__jeff-koons.md"},{"id":"KU-P011","label":"辛迪·舍曼（Cindy Sherman）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P011__cindy-sherman.md"},{"id":"KU-P012","label":"理查德·道金斯（Richard Dawkins）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P012__richard-dawkins.md"},{"id":"KU-P013","label":"雷蒙德·威廉斯（Raymond Williams）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P013__raymond-williams.md"},{"id":"KU-P014","label":"马歇尔·麦克卢汉（Marshall McLuhan）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P014__marshall-mcluhan.md"},{"id":"KU-P015","label":"李路明（Li Luming）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P015__li-luming.md"},{"id":"KU-P016","label":"孔永谦（Kong Yongqian）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P016__kong-yongqian.md"},{"id":"KU-P017","label":"祁志龙（Qi Zhilong）","type":"person","status":"source_backed","file":"03-knowledge/units/persons/KU-P017__qi-zhilong.md"},{"id":"KU-PL001","label":"伦敦（London）","type":"place","status":"source_backed","file":"03-knowledge/units/places/KU-PL001__london.md"},{"id":"KU-PL002","label":"纽约（New York）","type":"place","status":"source_backed","file":"03-knowledge/units/places/KU-PL002__new-york.md"},{"id":"KU-PL003","label":"波利尼西亚（Polynesia）","type":"place","status":"source_backed","file":"03-knowledge/units/places/KU-PL003__polynesia.md"},{"id":"KU-PL004","label":"北京宋庄与798艺术区（Songzhuang & 798 Art Zone, Beijing）","type":"place","status":"source_backed","file":"03-knowledge/units/places/KU-PL004__songzhuang-798-art-zone-beijing.md"},{"id":"KU-PL005","label":"中国（China）","type":"place","status":"source_backed","file":"03-knowledge/units/places/KU-PL005__china.md"},{"id":"KU-PR001","label":"丝网印刷工艺（silkscreen printing）","type":"procedure","status":"source_backed","file":"03-knowledge/units/procedures/KU-PR001__silkscreen-printing.md"},{"id":"KU-PR002","label":"拼贴集成手法（Collage-assemblage technique）","type":"procedure","status":"source_backed","file":"03-knowledge/units/procedures/KU-PR002__collage-assemblage-technique.md"},{"id":"KU-PR003","label":"重复排列与放大（Serial repetition and enlargement）","type":"procedure","status":"source_backed","file":"03-knowledge/units/procedures/KU-PR003__serial-repetition-and-enlargement.md"},{"id":"KU-PR004","label":"模因式传播（Memetic transmission）","type":"procedure","status":"source_backed","file":"03-knowledge/units/procedures/KU-PR004__memetic-transmission.md"},{"id":"KU-A001","label":"《什么是波普艺术？》访谈（'What is Pop Art?' (Swenson interview)）","type":"archive","status":"source_backed","file":"03-knowledge/units/publications/KU-A001__what-is-pop-art-swenson-interview.md"},{"id":"KU-A002","label":"《消费社会》（La société de consommation / The Consumer Society）","type":"archive","status":"source_backed","file":"03-knowledge/units/publications/KU-A002__la-soci-t-de-consommation-the-consumer-society.md"},{"id":"KU-A003","label":"《大众文化中的现代艺术》（Modern Art in the Common Culture）","type":"archive","status":"source_backed","file":"03-knowledge/units/publications/KU-A003__modern-art-in-the-common-culture.md"},{"id":"KU-PUB001","label":"《波普之路》（The Road of Pop）","type":"publication","status":"source_backed","file":"03-knowledge/units/publications/KU-PUB001__the-road-of-pop.md"},{"id":"KU-PUB002","label":"《美国波普设计之“蒂基”模因研究》（Tiki Memetics in American Pop Design）","type":"publication","status":"source_backed","file":"03-knowledge/units/publications/KU-PUB002__tiki-memetics-in-american-pop-design.md"},{"id":"KU-PUB003","label":"《波普艺术的文化遗产：“后现代性”的起源》（Pop's Legacy: Origins of Postmodernity）","type":"publication","status":"source_backed","file":"03-knowledge/units/publications/KU-PUB003__pop-s-legacy-origins-of-postmodernity.md"},{"id":"KU-PUB004","label":"《流行文化与波普艺术》（Popular Culture and Pop Art）","type":"publication","status":"source_backed","file":"03-knowledge/units/publications/KU-PUB004__popular-culture-and-pop-art.md"},{"id":"KU-PUB005","label":"《一种文化和新感性》（One Culture and the New Sensibility）","type":"publication","status":"source_backed","file":"03-knowledge/units/publications/KU-PUB005__one-culture-and-the-new-sensibility.md"},{"id":"KU-PUB006","label":"《中国式波普艺术的若干特征》（Features of Chinese Pop Art）","type":"publication","status":"source_backed","file":"03-knowledge/units/publications/KU-PUB006__features-of-chinese-pop-art.md"},{"id":"KU-PUB007","label":"《中国波普艺术的理念和表现手法》（Ideas and Methods of Chinese Pop Art）","type":"publication","status":"source_backed","file":"03-knowledge/units/publications/KU-PUB007__ideas-and-methods-of-chinese-pop-art.md"},{"id":"KU-PUB008","label":"《波普艺术装饰图形生成与流变研究》（Generation and Transformation of Pop Decorative Graphics）","type":"publication","status":"source_backed","file":"03-knowledge/units/publications/KU-PUB008__generation-and-transformation-of-pop-decorative-graphics.md"},{"id":"KU-PUB009","label":"《世界现代设计史》第2版（A History of Modern Design, 2nd ed.）","type":"publication","status":"source_backed","file":"03-knowledge/units/publications/KU-PUB009__a-history-of-modern-design-2nd-ed.md"},{"id":"KU-T001","label":"波普艺术（Pop Art）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T001__pop-art.md"},{"id":"KU-T002","label":"符号价值（symbolic value）","type":"term","status":"partially_verified","file":"03-knowledge/units/terms/KU-T002__symbolic-value.md"},{"id":"KU-T003","label":"丝网印刷（silkscreen）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T003__silkscreen.md"},{"id":"KU-T004","label":"消费社会（consumer society）","type":"term","status":"partially_verified","file":"03-knowledge/units/terms/KU-T004__consumer-society.md"},{"id":"KU-T005","label":"视觉语言（visual language）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T005__visual-language.md"},{"id":"KU-T006","label":"波普策略（Pop strategy）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T006__pop-strategy.md"},{"id":"KU-T007","label":"政治波普（Political Pop）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T007__political-pop.md"},{"id":"KU-T008","label":"艳俗艺术（Cynical / vulgar art）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T008__cynical-vulgar-art.md"},{"id":"KU-T009","label":"后现代性（Postmodernity）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T009__postmodernity.md"},{"id":"KU-T010","label":"新波普（Neo-Pop）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T010__neo-pop.md"},{"id":"KU-T011","label":"蒂基（Tiki）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T011__tiki.md"},{"id":"KU-T012","label":"模因（Meme）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T012__meme.md"},{"id":"KU-T013","label":"文化挪用（Cultural appropriation）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T013__cultural-appropriation.md"},{"id":"KU-T014","label":"流行文化（Popular culture）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T014__popular-culture.md"},{"id":"KU-T015","label":"新感觉（New Sensibility）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T015__new-sensibility.md"},{"id":"KU-T016","label":"装饰图形（Decorative graphics）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T016__decorative-graphics.md"},{"id":"KU-T017","label":"挪用（Appropriation）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T017__appropriation.md"},{"id":"KU-T018","label":"拼贴集成（Collage / assemblage）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T018__collage-assemblage.md"},{"id":"KU-T019","label":"机械复制（Mechanical reproduction）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T019__mechanical-reproduction.md"},{"id":"KU-T020","label":"波普建筑（Pop architecture）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T020__pop-architecture.md"},{"id":"KU-T021","label":"中国波普（Chinese Pop）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T021__chinese-pop.md"},{"id":"KU-T022","label":"达达主义（Dada）","type":"term","status":"source_backed","file":"03-knowledge/units/terms/KU-T022__dada.md"},{"id":"KU-W001","label":"坎贝尔汤罐头（Campbell's Soup Cans）","type":"work","status":"externally_verified","file":"03-knowledge/units/works/KU-W001__campbell-s-soup-cans.md"},{"id":"KU-W002","label":"金色玛丽莲·梦露（Gold Marilyn Monroe）","type":"work","status":"externally_verified","file":"03-knowledge/units/works/KU-W002__gold-marilyn-monroe.md"},{"id":"KU-W003","label":"室内（Interior）","type":"work","status":"externally_verified","file":"03-knowledge/units/works/KU-W003__interior.md"},{"id":"KU-W004","label":"F-111（F-111）","type":"work","status":"externally_verified","file":"03-knowledge/units/works/KU-W004__f-111.md"},{"id":"KU-W005","label":"溺水的女孩（Drowning Girl）","type":"work","status":"externally_verified","file":"03-knowledge/units/works/KU-W005__drowning-girl.md"},{"id":"KU-W006","label":"静物第30号（Still Life #30）","type":"work","status":"externally_verified","file":"03-knowledge/units/works/KU-W006__still-life-30.md"},{"id":"KU-W007","label":"两个芝士汉堡，加一切（Two Cheeseburgers, with Everything (Dual Hamburgers)）","type":"work","status":"externally_verified","file":"03-knowledge/units/works/KU-W007__two-cheeseburgers-with-everything-dual-hamburgers.md"},{"id":"KU-W008","label":"《是什么使今天的生活如此美丽？》（Just what is it that makes today's homes so different, so appealing?）","type":"work","status":"source_backed","file":"03-knowledge/units/works/KU-W008__just-what-is-it-that-makes-today-s-homes-so-different-so-appealing.md"},{"id":"KU-W009","label":"《210 个可口可乐瓶》（210 Coke Bottles）","type":"work","status":"source_backed","file":"03-knowledge/units/works/KU-W009__210-coke-bottles.md"},{"id":"KU-W010","label":"《泉》（Fountain）","type":"work","status":"source_backed","file":"03-knowledge/units/works/KU-W010__fountain.md"},{"id":"KU-W011","label":"《中国手姿》（Chinese Hand Gestures）","type":"work","status":"source_backed","file":"03-knowledge/units/works/KU-W011__chinese-hand-gestures.md"},{"id":"KU-W012","label":"‘烦着呢，别理我’文化衫（Slogan T-shirt）","type":"work","status":"source_backed","file":"03-knowledge/units/works/KU-W012__slogan-t-shirt.md"},{"id":"KU-W013","label":"《八里桥市场》（Baliqiao Market）","type":"work","status":"source_backed","file":"03-knowledge/units/works/KU-W013__baliqiao-market.md"},{"id":"KU-W014","label":"《电椅》／《自杀者》系列（Electric Chair / Suicide series）","type":"work","status":"source_backed","file":"03-knowledge/units/works/KU-W014__electric-chair-suicide-series.md"}],"links":[{"source":"KU-W001","target":"KU-P001","predicate":"created_by","note":"馆藏著录明确作者","source_id":"S03"},{"source":"KU-W002","target":"KU-P001","predicate":"created_by","note":"馆藏著录明确作者","source_id":"S03"},{"source":"KU-W003","target":"KU-P002","predicate":"created_by","note":"馆藏著录明确作者","source_id":"S03"},{"source":"KU-W007","target":"KU-I001","predicate":"located_at","note":"馆藏于 MoMA","source_id":"S03"},{"source":"KU-W001","target":"KU-I001","predicate":"located_at","note":"馆藏于 MoMA","source_id":"S03"},{"source":"KU-W002","target":"KU-I001","predicate":"located_at","note":"馆藏于 MoMA","source_id":"S03"},{"source":"KU-W003","target":"KU-I001","predicate":"located_at","note":"馆藏于 MoMA","source_id":"S03"},{"source":"KU-W004","target":"KU-I001","predicate":"located_at","note":"馆藏于 MoMA","source_id":"S03"},{"source":"KU-W005","target":"KU-I001","predicate":"located_at","note":"馆藏于 MoMA","source_id":"S03"},{"source":"KU-W006","target":"KU-I001","predicate":"located_at","note":"馆藏于 MoMA","source_id":"S03"},{"source":"KU-W002","target":"KU-T003","predicate":"instantiates","note":"材质为丝网印刷，例证该工艺","source_id":"S03"},{"source":"KU-W003","target":"KU-T003","predicate":"instantiates","note":"Screenprint，例证该工艺","source_id":"S03"},{"source":"KU-W002","target":"KU-PR001","predicate":"uses_procedure","note":"材质明确为 Silkscreen ink","source_id":"S03"},{"source":"KU-T001","target":"KU-P003","predicate":"introduced_by","note":"脚注载阿洛维被归为命名者","source_id":"S01"},{"source":"KU-T002","target":"KU-P005","predicate":"introduced_by","note":"符号价值出自主人公理论文本","source_id":"S09"},{"source":"KU-T004","target":"KU-A002","predicate":"derived_from","note":"消费社会概念出自《消费社会》","source_id":"S09"},{"source":"KU-T004","target":"KU-P005","predicate":"introduced_by","note":"同上，反向以 introducer_of 投影","source_id":"S09"},{"source":"KU-P004","target":"KU-A003","predicate":"author_of","note":"克洛为该书作者","source_id":"S10"},{"source":"KU-P005","target":"KU-A002","predicate":"author_of","note":"鲍德里亚为该书作者","source_id":"S09"},{"source":"KU-A001","target":"KU-P001","predicate":"has_subject","note":"访谈主体为沃霍尔","source_id":"S01"},{"source":"KU-A003","target":"KU-A003","predicate":"cited_by","note":"夏天评述引用克洛著作","source_id":"S06"},{"source":"KU-T005","target":"KU-A002","predicate":"has_subject","note":"论文主题为西方波普视觉语言","source_id":"S04"},{"source":"KU-W010","target":"KU-P006","predicate":"created_by","note":"杜尚创作《泉》","source_id":"S17"},{"source":"KU-W010","target":"KU-T022","predicate":"instantiates","note":"《泉》为达达主义现成品的例证","source_id":"S17"},{"source":"KU-T022","target":"KU-T010","predicate":"predecessor_of","note":"达达为波普／新波普的前史","source_id":"S17"},{"source":"KU-T010","target":"KU-T022","predicate":"successor_of","note":"新波普为达达—波普链条的当代延续","source_id":"S17"},{"source":"KU-P007","target":"KU-T015","predicate":"introduced_by","note":"桑塔格提出新感觉","source_id":"S15"},{"source":"KU-PUB005","target":"KU-P007","predicate":"author_of","note":"《一种文化和新感性》作者为桑塔格","source_id":"S15"},{"source":"KU-T015","target":"KU-PUB005","predicate":"derived_from","note":"新感觉概念出自该论文","source_id":"S15"},{"source":"KU-PUB004","target":"KU-P003","predicate":"author_of","note":"阿洛维为《流行文化与波普艺术》作者","source_id":"S16"},{"source":"KU-T014","target":"KU-PUB004","predicate":"derived_from","note":"流行文化定义出自阿洛维该文","source_id":"S16"},{"source":"KU-T011","target":"KU-PL003","predicate":"located_at","note":"蒂基源于波利尼西亚","source_id":"S14"},{"source":"KU-T011","target":"KU-T013","predicate":"instantiates","note":"美国蒂基是文化挪用的例证","source_id":"S14"},{"source":"KU-T012","target":"KU-P012","predicate":"introduced_by","note":"模因概念由道金斯提出","source_id":"S14"},{"source":"KU-PR004","target":"KU-T012","predicate":"operationalizes","note":"模因式传播是模因理论的操作化","source_id":"S14"},{"source":"KU-W008","target":"KU-P002","predicate":"created_by","note":"汉密尔顿创作 1956 拼贴","source_id":"S23"},{"source":"KU-W008","target":"KU-T018","predicate":"instantiates","note":"该作品为拼贴集成手法例证","source_id":"S23"},{"source":"KU-W010","target":"KU-T017","predicate":"instantiates","note":"《泉》为挪用现成物例证","source_id":"S17"},{"source":"KU-W011","target":"KU-P015","predicate":"created_by","note":"李路明创作《中国手姿》","source_id":"S24"},{"source":"KU-W012","target":"KU-P016","predicate":"created_by","note":"孔永谦创作文化衫","source_id":"S24"},{"source":"KU-W011","target":"KU-T021","predicate":"instantiates","note":"《中国手姿》为中国波普例证","source_id":"S24"},{"source":"KU-W012","target":"KU-T021","predicate":"instantiates","note":"文化衫为中国波普例证","source_id":"S24"},{"source":"KU-W011","target":"KU-PR003","predicate":"uses_procedure","note":"巨幅放大欲望图像","source_id":"S24"},{"source":"KU-W009","target":"KU-PR003","predicate":"uses_procedure","note":"可口可乐瓶以排列组合传达理念","source_id":"S19"},{"source":"KU-T006","target":"KU-PUB001","predicate":"derived_from","note":"波普策略出自《波普之路》","source_id":"S13"},{"source":"KU-T007","target":"KU-T021","predicate":"variant_of","note":"政治波普为中国波普别称","source_id":"S13"},{"source":"KU-T008","target":"KU-T021","predicate":"variant_of","note":"艳俗艺术为波普在中国的重要形式","source_id":"S13"},{"source":"KU-T009","target":"KU-PUB003","predicate":"derived_from","note":"后现代性起源论出自柳淳风该文","source_id":"S15"},{"source":"KU-T016","target":"KU-PUB008","predicate":"derived_from","note":"装饰图形概念出自刘曼论文","source_id":"S22"},{"source":"KU-T017","target":"KU-PUB007","predicate":"derived_from","note":"挪用手法出自李木子该文","source_id":"S25"},{"source":"KU-T018","target":"KU-PUB007","predicate":"derived_from","note":"拼贴集成手法出自李木子该文","source_id":"S25"},{"source":"KU-T019","target":"KU-PUB007","predicate":"derived_from","note":"机械复制手法出自李木子该文","source_id":"S25"},{"source":"KU-T020","target":"KU-I005","predicate":"instantiates","note":"Archigram 为波普建筑讨论案例","source_id":"S23"},{"source":"KU-PL001","target":"KU-I002","predicate":"located_at","note":"独立小组位于伦敦","source_id":"S02"},{"source":"KU-PL004","target":"KU-T016","predicate":"located_at","note":"装饰图形调研在北京艺术区","source_id":"S22"},{"source":"KU-PL005","target":"KU-T021","predicate":"located_at","note":"中国波普的生成语境在中国","source_id":"S25"},{"source":"KU-E002","target":"KU-E001","predicate":"predecessor_of","note":"1985 巡展 precede 1986 波普热","source_id":"S08"},{"source":"KU-E001","target":"KU-T021","predicate":"instantiates","note":"1986 波普热为中国波普传播节点","source_id":"S08"},{"source":"KU-PR002","target":"KU-W008","predicate":"operationalized_by","note":"拼贴手法在 1956 拼贴中操作化","source_id":"S23"},{"source":"KU-T017","target":"KU-W010","predicate":"exemplified_by","note":"《泉》例证挪用手法","source_id":"S17"},{"source":"KU-T018","target":"KU-W006","predicate":"exemplified_by","note":"韦塞尔曼集合艺术例证拼贴集成","source_id":"S25"},{"source":"KU-T019","target":"KU-T003","predicate":"instantiates","note":"机械复制以丝网印刷为工艺实现","source_id":"S25"},{"source":"KU-PUB001","target":"KU-PL005","predicate":"has_subject","note":"《波普之路》讨论中国波普","source_id":"S13"},{"source":"KU-PUB006","target":"KU-PL005","predicate":"has_subject","note":"《中国式波普》主题为中国波普","source_id":"S24"},{"source":"KU-PUB007","target":"KU-PL005","predicate":"has_subject","note":"《中国波普》主题为中国波普","source_id":"S25"}]};
+const TYPE = {
+  person:{cn:"人物",c:"#22d3ee"}, institution:{cn:"机构",c:"#60a5fa"},
+  work:{cn:"作品",c:"#f472b6"}, term:{cn:"术语",c:"#a855f7"},
+  publication:{cn:"出版物",c:"#34d399"}, place:{cn:"地点",c:"#fbbf24"},
+  event:{cn:"事件",c:"#fb7185"}, procedure:{cn:"程序",c:"#38bdf8"},
+  archive:{cn:"档案",c:"#94a3b8"}
+};
+const STATUS = {source_backed:{cn:"有源可证",c:"#34d399"},externally_verified:{cn:"外部核验",c:"#22d3ee"},partially_verified:{cn:"部分核验（OCR）",c:"#fbbf24"}};
+const PRED = {created_by:"创作于",located_at:"馆藏于",instantiates:"例证",introduced_by:"提出于",derived_from:"源自于",author_of:"著述",has_subject:"主题为",uses_procedure:"使用程序",cited_by:"被引于",predecessor_of:"前置于",successor_of:"后继于",operationalizes:"操作化",operationalized_by:"被操作化",variant_of:"变体于",exemplified_by:"示例于"};
+
+/* ---------- stats ---------- */
+const meta=DATA.meta, stats=DATA.stats;
+document.getElementById('s-ku').textContent=meta.ku_count;
+document.getElementById('s-rel').textContent=meta.relation_count;
+document.getElementById('s-pend').textContent=meta.pending_count;
+document.getElementById('s-topic').textContent=meta.topic;
+document.getElementById('kcards').innerHTML=[
+ ['知识元 KU',meta.ku_count,'9 类实体','var(--cyan)'],
+ ['正式关系',meta.relation_count,'受控谓词连接','var(--violet)'],
+ ['待证关系',meta.pending_count,'留池待核','var(--amber)'],
+ ['来源登记',meta.source_count,'一手+论文+原典','var(--green)']
+].map(x=>`<div class="kcard" style="--c:${x[3]}"><div class="v">${x[1]}</div><div class="l">${x[0]}</div><div class="e">${x[2]}</div></div>`).join('');
+function barset(el,obj,total,colorFn){
+  const arr=Object.entries(obj).sort((a,b)=>b[1]-a[1]);
+  const pick=k=>typeof colorFn==='function'?colorFn(k):(colorFn||'var(--cyan)');
+  el.innerHTML=arr.map(([k,v])=>{const c=pick(k);
+    return `<div class="bar"><span class="nm">${k}</span><div class="track"><div class="fill" style="width:${Math.max(3,v/total*100)}%;background:${c};color:${c}"></div></div><span class="vv">${v}</span></div>`;}).join('');
+}
+const bt=stats.by_type;
+barset(document.getElementById('barsType'),bt,meta.ku_count,k=>(TYPE[k]||{}).c||'var(--cyan)');
+barset(document.getElementById('barsPred'),stats.by_predicate,meta.relation_count,'var(--violet)');
+barset(document.getElementById('barsStatus'),stats.by_status,meta.ku_count,k=>(STATUS[k]||{}).c||'var(--cyan)');
+const rs=stats.relation_status;
+document.getElementById('relSplit').innerHTML=`<div class="split">
+  <span style="width:${rs.formal/(rs.formal+rs.pending)*100}%;background:var(--cyan)"></span>
+  <span style="width:${rs.pending/(rs.formal+rs.pending)*100}%;background:var(--violet)"></span></div>
+  <div style="display:flex;justify-content:space-between;font-size:10px"><span style="color:var(--cyan)">formal ${rs.formal}</span><span style="color:var(--violet)">pending ${rs.pending}</span></div>`;
+
+/* ---------- nav ---------- */
+const navs=[...document.querySelectorAll('.nav a')];
+navs.forEach(a=>a.onclick=()=>{
+  navs.forEach(x=>x.classList.remove('active')); a.classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+a.dataset.page).classList.add('active');
+  if(a.dataset.page==='graph') setTimeout(resize,30);
+});
+
+/* ---------- filters + legend ---------- */
+const byId={}; DATA.nodes.forEach(n=>byId[n.id]=n);
+DATA.links.forEach(l=>{l._s=byId[l.source];l._t=byId[l.target];});
+const counts={}; DATA.nodes.forEach(n=>counts[n.type]=(counts[n.type]||0)+1);
+let activeType='all';
+const filters=document.getElementById('filters');
+filters.innerHTML=[{k:'all',cn:'全部',c:'#22d3ee',n:DATA.nodes.length}]
+  .concat(Object.entries(TYPE).filter(([k])=>counts[k]).map(([k,v])=>({k,cn:v.cn,c:v.c,n:counts[k]})))
+  .map(o=>`<div class="ftype ${o.k==='all'?'active':''}" data-t="${o.k}">
+    <span class="dot" style="color:${o.c};background:${o.c}"></span>
+    <span class="nm">${o.cn}</span><span class="num">${o.n}</span></div>`).join('');
+filters.querySelectorAll('.ftype').forEach(el=>el.onclick=()=>{
+  activeType=el.dataset.t;
+  filters.querySelectorAll('.ftype').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active'); applyFilter();
+});
+document.getElementById('legend').innerHTML=Object.entries(TYPE).filter(([k])=>counts[k])
+  .map(([k,v])=>`<span><i style="color:${v.c};background:${v.c}"></i>${v.cn}</span>`).join('');
+
+/* ---------- force graph ---------- */
+const svg=document.getElementById('graphSvg'), vp=document.getElementById('viewport');
+const gE=document.getElementById('edges'), gN=document.getElementById('nodes'), area=document.getElementById('grapharea');
+let W=area.clientWidth,H=area.clientHeight;
+const K=88;
+DATA.nodes.forEach(n=>{
+  n.deg=0; n.x=W/2+(Math.random()-.5)*260; n.y=H/2+(Math.random()-.5)*260; n.vx=0;n.vy=0;n.fixed=false;
+});
+DATA.links.forEach(l=>{if(l._s&&l._t){l._s.deg++;l._t.deg++;}});
+DATA.nodes.forEach(n=>n.r=5+Math.min(n.deg,10)*1.5);
+// DOM
+DATA.links.forEach(l=>{
+  const ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+  ln.setAttribute('class','edge'+(l.status==='pending'?' pending':'')); gE.appendChild(ln); l.el=ln;
+});
+DATA.nodes.forEach(n=>{
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g'); g.setAttribute('class','node');
+  const halo=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  halo.setAttribute('class','halo'); halo.setAttribute('r',n.r+7); halo.setAttribute('fill',(TYPE[n.type]||{}).c||'#22d3ee');
+  const core=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  core.setAttribute('class','core'); core.setAttribute('r',n.r); core.setAttribute('fill',(TYPE[n.type]||{}).c||'#22d3ee');
+  core.setAttribute('stroke','rgba(255,255,255,.55)'); core.setAttribute('filter','url(#glow)');
+  const tx=document.createElementNS('http://www.w3.org/2000/svg','text');
+  tx.setAttribute('class','node-label'); tx.setAttribute('x',n.r+4); tx.setAttribute('y',3);
+  let lb=n.label.split('（')[0].split('(')[0]; if(lb.length>13)lb=lb.slice(0,12)+'…';
+  tx.textContent=lb;
+  g.appendChild(halo);g.appendChild(core);g.appendChild(tx);gN.appendChild(g);n.el=g;
+  bindNode(n,g);
+});
+let scale=1,tx=0,ty=0;
+function render(){
+  DATA.links.forEach(l=>{if(!l._s||!l._t)return;
+    l.el.setAttribute('x1',l._s.x);l.el.setAttribute('y1',l._s.y);
+    l.el.setAttribute('x2',l._t.x);l.el.setAttribute('y2',l._t.y);});
+  DATA.nodes.forEach(n=>n.el.setAttribute('transform',`translate(${n.x},${n.y})`));
+  vp.setAttribute('transform',`translate(${tx},${ty}) scale(${scale})`);
+}
+function tick(){
+  for(let i=0;i<DATA.nodes.length;i++)for(let j=i+1;j<DATA.nodes.length;j++){
+    const a=DATA.nodes[i],b=DATA.nodes[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy||1,d=Math.sqrt(d2);
+    const f=K*K/d2,fx=f*dx/d,fy=f*dy/d;a.vx+=fx;a.vy+=fy;b.vx-=fx;b.vy-=fy;
+  }
+  DATA.links.forEach(l=>{const a=l._s,b=l._t;if(!a||!b)return;
+    let dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)||1,f=d*d/K*0.07,fx=f*dx/d,fy=f*dy/d;
+    a.vx+=fx;a.vy+=fy;b.vx-=fx;b.vy-=fy;});
+  DATA.nodes.forEach(n=>{
+    n.vx+=(W/2-n.x)*0.0018;n.vy+=(H/2-n.y)*0.0018;
+    n.vx*=0.86;n.vy*=0.86;
+    if(!n.fixed){n.x+=n.vx;n.y+=n.vy;}
+    n.x=Math.max(16,Math.min(W-16,n.x));n.y=Math.max(16,Math.min(H-16,n.y));
+  });
+  render();requestAnimationFrame(tick);
+}
+function resize(){W=area.clientWidth;H=area.clientHeight;}
+window.addEventListener('resize',()=>{resize();});
+resize();tick();
+
+/* interactions */
+let dragNode=null,pan=false,px=0,py=0;
+function bindNode(n,g){
+  g.addEventListener('pointerdown',e=>{e.stopPropagation();dragNode=n;n.fixed=true;g.setPointerCapture(e.pointerId);});
+  g.addEventListener('pointermove',e=>{if(dragNode===n){const p=toLocal(e);n.x=p.x;n.y=p.y;}});
+  g.addEventListener('pointerup',e=>{if(dragNode===n){n.fixed=false;dragNode=null;}});
+  g.addEventListener('mouseenter',()=>highlight(n,true));
+  g.addEventListener('mouseleave',()=>highlight(n,false));
+  g.addEventListener('click',e=>{e.stopPropagation();if(!moved)openDrawer(n);});
+}
+let downXY=null,moved=false;
+svg.addEventListener('pointerdown',e=>{pan=true;px=e.clientX;py=e.clientY;downXY=[e.clientX,e.clientY];moved=false;});
+svg.addEventListener('pointermove',e=>{
+  if(downXY&&Math.hypot(e.clientX-downXY[0],e.clientY-downXY[1])>4)moved=true;
+  if(pan&&!dragNode){tx+=e.clientX-px;ty+=e.clientY-py;px=e.clientX;py=e.clientY;}
+});
+svg.addEventListener('pointerup',()=>{pan=false;downXY=null;setTimeout(()=>moved=false,60);});
+svg.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.12:0.89;
+  const mx=e.clientX,my=e.clientY;tx=mx-(mx-tx)*f;ty=my-(my-ty)*f;scale*=f;
+  scale=Math.max(.35,Math.min(3,scale));},{passive:false});
+function toLocal(e){const r=svg.getBoundingClientRect();return{x:(e.clientX-r.left-tx)/scale,y:(e.clientY-r.top-ty)/scale};}
+document.getElementById('zoomIn').onclick=()=>{scale=Math.min(3,scale*1.2);render();};
+document.getElementById('zoomOut').onclick=()=>{scale=Math.max(.35,scale/1.2);render();};
+document.getElementById('reset').onclick=()=>{scale=1;tx=0;ty=0;render();};
+
+function highlight(n,on){
+  const nei=new Set([n.id]);DATA.links.forEach(l=>{if(l.source===n.id)nei.add(l.target);if(l.target===n.id)nei.add(l.source);});
+  DATA.nodes.forEach(m=>m.el.classList.toggle('dim',on&&!nei.has(m.id)));
+  DATA.links.forEach(l=>l.el.classList.toggle('hot',on&&(l.source===n.id||l.target===n.id)));
+}
+function applyFilter(){
+  const q=(document.getElementById('search').value||'').trim().toLowerCase();
+  DATA.nodes.forEach(n=>{
+    const okT=activeType==='all'||n.type===activeType;
+    const okQ=!q||n.label.toLowerCase().includes(q)||n.id.toLowerCase().includes(q);
+    n.el.style.display=(okT&&okQ)?'':'none';
+  });
+  DATA.links.forEach(l=>{
+    const s=l._s,t=l._t;const vis=s&&t&&s.el.style.display!=='none'&&t.el.style.display!=='none';
+    l.el.style.display=vis?'':'none';
+  });
+}
+document.getElementById('search').addEventListener('input',applyFilter);
+
+function openDrawer(n){
+  const rels=DATA.links.filter(l=>l.source===n.id||l.target===n.id).slice(0,14);
+  const relHtml=rels.map(l=>{
+    const other=l.source===n.id?l._t:l._s;
+    return `<div class="rel"><span class="pv">${PRED[l.predicate]||l.predicate}</span>
+      <span class="ar">${l.source===n.id?'→':'←'}</span><span class="rv">${other?other.label:''}</span></div>`;
+  }).join('')||'<div style="font-size:10px;color:var(--txt2)">暂无连接</div>';
+  const st=STATUS[n.status]||{cn:n.status,c:'#22d3ee'};
+  const url='../'+n.file;
+  document.getElementById('drawerBody').innerHTML=`
+    <div class="k-id">${n.id} · KNOWLEDGE UNIT</div>
+    <h3>${n.label}</h3>
+    <div class="badges"><span class="badge" style="border-color:${(TYPE[n.type]||{}).c};color:${(TYPE[n.type]||{}).c}">${(TYPE[n.type]||{}).cn||n.type}</span>
+      <span class="badge st">${st.cn}</span><span class="badge">度 ${n.deg}</span></div>
+    <div class="sect">关联关系 · RELATIONS（${n.deg}）</div>${relHtml}
+    <div class="sect">证据卡片 · SOURCE CARD</div>
+    <a class="filelink" href="${url}" target="_blank">↗ ${n.file}</a>`;
+  document.getElementById('drawer').classList.add('open');
+}
+document.getElementById('dx').onclick=()=>document.getElementById('drawer').classList.remove('open');
+
+/* ---------- structure (archive) ---------- */
+const caps=[['KU',meta.ku_count],['TOPIC','9'],['THEME','5'],['DIMENSION','3'],['DOMAIN','3']];
+document.getElementById('caps').innerHTML=caps.map((c,i)=>
+  `${i?'<span class="arrow">→</span>':''}<div class="cap">${c[0]}<small>${c[1]}</small></div>`).join('');
+const DOMAINS=[
+ {t:"视觉语言的生成与转译",d:"D1 · 从 1950 年代英国波普到美国波普，图像、色彩与复制手法如何被转译为设计语法",
+  tiers:[
+   {t:"源流与确立",d:"达达—波普—新波普的谱系，1957 定义与命名",p:[["人物","#22d3ee","汉密尔顿"],["人物","#22d3ee","阿洛维"],["术语","#a855f7","波普艺术"],["事件","#fb7185","1957 定义"]]},
+   {t:"形式语言机制",d:"符号价值、蒂基模因、复制与拼贴",p:[["术语","#a855f7","符号价值"],["术语","#a855f7","蒂基 Tiki"],["术语","#a855f7","模因"],["作品","#f472b6","玛丽莲双联画"]]}
+  ]},
+ {t:"跨媒介设计应用",d:"D2 · 波普视觉语法在服饰、建筑、平面与产品中的落地",
+  tiers:[
+   {t:"媒介转译",d:"从画布到日常物的风格迁移",p:[["术语","#a855f7","波普建筑"],["机构","#60a5fa","MoMA"],["作品","#f472b6","坎贝尔汤罐"]]}
+  ]},
+ {t:"中国语境与传播",d:"D3 · 1986「波普热」以来，政治波普与艳俗艺术的本土化路径",
+  tiers:[
+   {t:"本土化转译",d:"媒介意识、政治波普、中国手姿",p:[["事件","#fb7185","1986 波普热"],["术语","#a855f7","政治波普"],["作品","#f472b6","中国手姿"],["人物","#22d3ee","李路明"]]}
+  ]}
+];
+document.getElementById('domains').innerHTML=DOMAINS.map(dm=>`
+ <div class="domain"><h3>${dm.t}</h3><div class="did">${dm.d}</div>
+ ${dm.tiers.map(t=>`<div class="tier"><div class="tt">${t.t}</div><div class="td">${t.d}</div>
+   <div class="pills">${t.p.map(p=>`<span class="pill"><i style="color:${p[1]};background:${p[1]}"></i>${p[2]}</span>`).join('')}</div></div>`).join('')}
+ </div>`).join('');
+</script>
+</body>
+</html>
