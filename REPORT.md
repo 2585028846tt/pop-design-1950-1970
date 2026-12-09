@@ -118,4 +118,4 @@ KU 类型分布：work 7、person 5、term 5、archive 3、institution 2、event
 ## 仓库链接
 
 > GitHub 仓库：https://github.com/2585028846tt/pop-design-1950-1970
-> 工作台页面：https://2585028846tt.github.io/pop-design-1950-1970/gallery/ （开启 Pages 后访问）
+> 工作台页面：https://2585028846tt.github.io/pop-design-1950-1970/gallery/
