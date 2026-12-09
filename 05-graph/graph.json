@@ -1,10 +1,10 @@
 {
   "meta": {
     "topic": "波普设计的视觉语言与形式转译（1950—1970）",
-    "ku_count": 24,
-    "relation_count": 22,
-    "pending_count": 11,
-    "source_count": 12
+    "ku_count": 82,
+    "relation_count": 65,
+    "pending_count": 27,
+    "source_count": 29
   },
   "nodes": [
     {
@@ -13,6 +13,20 @@
       "type": "event",
       "status": "source_backed",
       "file": "03-knowledge/units/events/KU-E001__1986-pop-heat-in-china.md"
+    },
+    {
+      "id": "KU-E002",
+      "label": "1985 年劳森伯格中国巡展（1985 Rauschenberg China tour）",
+      "type": "event",
+      "status": "source_backed",
+      "file": "03-knowledge/units/events/KU-E002__1985-rauschenberg-china-tour.md"
+    },
+    {
+      "id": "KU-E003",
+      "label": "波普对抽象表现主义的反叛（Pop's revolt against Abstract Expressionism）",
+      "type": "event",
+      "status": "source_backed",
+      "file": "03-knowledge/units/events/KU-E003__pop-s-revolt-against-abstract-expressionism.md"
     },
     {
       "id": "KU-I001",
@@ -27,6 +41,27 @@
       "type": "institution",
       "status": "source_backed",
       "file": "03-knowledge/units/institutions/KU-I002__the-independent-group.md"
+    },
+    {
+      "id": "KU-I003",
+      "label": "包豪斯（Bauhaus）",
+      "type": "institution",
+      "status": "source_backed",
+      "file": "03-knowledge/units/institutions/KU-I003__bauhaus.md"
+    },
+    {
+      "id": "KU-I004",
+      "label": "乌尔姆学院（Ulm School of Design）",
+      "type": "institution",
+      "status": "source_backed",
+      "file": "03-knowledge/units/institutions/KU-I004__ulm-school-of-design.md"
+    },
+    {
+      "id": "KU-I005",
+      "label": "建筑电讯派（Archigram）",
+      "type": "institution",
+      "status": "source_backed",
+      "file": "03-knowledge/units/institutions/KU-I005__archigram.md"
     },
     {
       "id": "KU-P001",
@@ -64,11 +99,151 @@
       "file": "03-knowledge/units/persons/KU-P005__jean-baudrillard.md"
     },
     {
+      "id": "KU-P006",
+      "label": "马塞尔·杜尚（Marcel Duchamp）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P006__marcel-duchamp.md"
+    },
+    {
+      "id": "KU-P007",
+      "label": "苏珊·桑塔格（Susan Sontag）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P007__susan-sontag.md"
+    },
+    {
+      "id": "KU-P008",
+      "label": "克莱门特·格林伯格（Clement Greenberg）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P008__clement-greenberg.md"
+    },
+    {
+      "id": "KU-P009",
+      "label": "贾斯帕·约翰斯（Jasper Johns）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P009__jasper-johns.md"
+    },
+    {
+      "id": "KU-P010",
+      "label": "杰夫·昆斯（Jeff Koons）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P010__jeff-koons.md"
+    },
+    {
+      "id": "KU-P011",
+      "label": "辛迪·舍曼（Cindy Sherman）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P011__cindy-sherman.md"
+    },
+    {
+      "id": "KU-P012",
+      "label": "理查德·道金斯（Richard Dawkins）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P012__richard-dawkins.md"
+    },
+    {
+      "id": "KU-P013",
+      "label": "雷蒙德·威廉斯（Raymond Williams）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P013__raymond-williams.md"
+    },
+    {
+      "id": "KU-P014",
+      "label": "马歇尔·麦克卢汉（Marshall McLuhan）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P014__marshall-mcluhan.md"
+    },
+    {
+      "id": "KU-P015",
+      "label": "李路明（Li Luming）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P015__li-luming.md"
+    },
+    {
+      "id": "KU-P016",
+      "label": "孔永谦（Kong Yongqian）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P016__kong-yongqian.md"
+    },
+    {
+      "id": "KU-P017",
+      "label": "祁志龙（Qi Zhilong）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P017__qi-zhilong.md"
+    },
+    {
+      "id": "KU-PL001",
+      "label": "伦敦（London）",
+      "type": "place",
+      "status": "source_backed",
+      "file": "03-knowledge/units/places/KU-PL001__london.md"
+    },
+    {
+      "id": "KU-PL002",
+      "label": "纽约（New York）",
+      "type": "place",
+      "status": "source_backed",
+      "file": "03-knowledge/units/places/KU-PL002__new-york.md"
+    },
+    {
+      "id": "KU-PL003",
+      "label": "波利尼西亚（Polynesia）",
+      "type": "place",
+      "status": "source_backed",
+      "file": "03-knowledge/units/places/KU-PL003__polynesia.md"
+    },
+    {
+      "id": "KU-PL004",
+      "label": "北京宋庄与798艺术区（Songzhuang & 798 Art Zone, Beijing）",
+      "type": "place",
+      "status": "source_backed",
+      "file": "03-knowledge/units/places/KU-PL004__songzhuang-798-art-zone-beijing.md"
+    },
+    {
+      "id": "KU-PL005",
+      "label": "中国（China）",
+      "type": "place",
+      "status": "source_backed",
+      "file": "03-knowledge/units/places/KU-PL005__china.md"
+    },
+    {
       "id": "KU-PR001",
       "label": "丝网印刷工艺（silkscreen printing）",
       "type": "procedure",
       "status": "source_backed",
       "file": "03-knowledge/units/procedures/KU-PR001__silkscreen-printing.md"
+    },
+    {
+      "id": "KU-PR002",
+      "label": "拼贴集成手法（Collage-assemblage technique）",
+      "type": "procedure",
+      "status": "source_backed",
+      "file": "03-knowledge/units/procedures/KU-PR002__collage-assemblage-technique.md"
+    },
+    {
+      "id": "KU-PR003",
+      "label": "重复排列与放大（Serial repetition and enlargement）",
+      "type": "procedure",
+      "status": "source_backed",
+      "file": "03-knowledge/units/procedures/KU-PR003__serial-repetition-and-enlargement.md"
+    },
+    {
+      "id": "KU-PR004",
+      "label": "模因式传播（Memetic transmission）",
+      "type": "procedure",
+      "status": "source_backed",
+      "file": "03-knowledge/units/procedures/KU-PR004__memetic-transmission.md"
     },
     {
       "id": "KU-A001",
@@ -90,6 +265,69 @@
       "type": "archive",
       "status": "source_backed",
       "file": "03-knowledge/units/publications/KU-A003__modern-art-in-the-common-culture.md"
+    },
+    {
+      "id": "KU-PUB001",
+      "label": "《波普之路》（The Road of Pop）",
+      "type": "publication",
+      "status": "source_backed",
+      "file": "03-knowledge/units/publications/KU-PUB001__the-road-of-pop.md"
+    },
+    {
+      "id": "KU-PUB002",
+      "label": "《美国波普设计之“蒂基”模因研究》（Tiki Memetics in American Pop Design）",
+      "type": "publication",
+      "status": "source_backed",
+      "file": "03-knowledge/units/publications/KU-PUB002__tiki-memetics-in-american-pop-design.md"
+    },
+    {
+      "id": "KU-PUB003",
+      "label": "《波普艺术的文化遗产：“后现代性”的起源》（Pop's Legacy: Origins of Postmodernity）",
+      "type": "publication",
+      "status": "source_backed",
+      "file": "03-knowledge/units/publications/KU-PUB003__pop-s-legacy-origins-of-postmodernity.md"
+    },
+    {
+      "id": "KU-PUB004",
+      "label": "《流行文化与波普艺术》（Popular Culture and Pop Art）",
+      "type": "publication",
+      "status": "source_backed",
+      "file": "03-knowledge/units/publications/KU-PUB004__popular-culture-and-pop-art.md"
+    },
+    {
+      "id": "KU-PUB005",
+      "label": "《一种文化和新感性》（One Culture and the New Sensibility）",
+      "type": "publication",
+      "status": "source_backed",
+      "file": "03-knowledge/units/publications/KU-PUB005__one-culture-and-the-new-sensibility.md"
+    },
+    {
+      "id": "KU-PUB006",
+      "label": "《中国式波普艺术的若干特征》（Features of Chinese Pop Art）",
+      "type": "publication",
+      "status": "source_backed",
+      "file": "03-knowledge/units/publications/KU-PUB006__features-of-chinese-pop-art.md"
+    },
+    {
+      "id": "KU-PUB007",
+      "label": "《中国波普艺术的理念和表现手法》（Ideas and Methods of Chinese Pop Art）",
+      "type": "publication",
+      "status": "source_backed",
+      "file": "03-knowledge/units/publications/KU-PUB007__ideas-and-methods-of-chinese-pop-art.md"
+    },
+    {
+      "id": "KU-PUB008",
+      "label": "《波普艺术装饰图形生成与流变研究》（Generation and Transformation of Pop Decorative Graphics）",
+      "type": "publication",
+      "status": "source_backed",
+      "file": "03-knowledge/units/publications/KU-PUB008__generation-and-transformation-of-pop-decorative-graphics.md"
+    },
+    {
+      "id": "KU-PUB009",
+      "label": "《世界现代设计史》第2版（A History of Modern Design, 2nd ed.）",
+      "type": "publication",
+      "status": "source_backed",
+      "file": "03-knowledge/units/publications/KU-PUB009__a-history-of-modern-design-2nd-ed.md"
     },
     {
       "id": "KU-T001",
@@ -125,6 +363,125 @@
       "type": "term",
       "status": "source_backed",
       "file": "03-knowledge/units/terms/KU-T005__visual-language.md"
+    },
+    {
+      "id": "KU-T006",
+      "label": "波普策略（Pop strategy）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T006__pop-strategy.md"
+    },
+    {
+      "id": "KU-T007",
+      "label": "政治波普（Political Pop）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T007__political-pop.md"
+    },
+    {
+      "id": "KU-T008",
+      "label": "艳俗艺术（Cynical / vulgar art）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T008__cynical-vulgar-art.md"
+    },
+    {
+      "id": "KU-T009",
+      "label": "后现代性（Postmodernity）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T009__postmodernity.md"
+    },
+    {
+      "id": "KU-T010",
+      "label": "新波普（Neo-Pop）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T010__neo-pop.md"
+    },
+    {
+      "id": "KU-T011",
+      "label": "蒂基（Tiki）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T011__tiki.md"
+    },
+    {
+      "id": "KU-T012",
+      "label": "模因（Meme）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T012__meme.md"
+    },
+    {
+      "id": "KU-T013",
+      "label": "文化挪用（Cultural appropriation）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T013__cultural-appropriation.md"
+    },
+    {
+      "id": "KU-T014",
+      "label": "流行文化（Popular culture）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T014__popular-culture.md"
+    },
+    {
+      "id": "KU-T015",
+      "label": "新感觉（New Sensibility）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T015__new-sensibility.md"
+    },
+    {
+      "id": "KU-T016",
+      "label": "装饰图形（Decorative graphics）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T016__decorative-graphics.md"
+    },
+    {
+      "id": "KU-T017",
+      "label": "挪用（Appropriation）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T017__appropriation.md"
+    },
+    {
+      "id": "KU-T018",
+      "label": "拼贴集成（Collage / assemblage）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T018__collage-assemblage.md"
+    },
+    {
+      "id": "KU-T019",
+      "label": "机械复制（Mechanical reproduction）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T019__mechanical-reproduction.md"
+    },
+    {
+      "id": "KU-T020",
+      "label": "波普建筑（Pop architecture）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T020__pop-architecture.md"
+    },
+    {
+      "id": "KU-T021",
+      "label": "中国波普（Chinese Pop）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T021__chinese-pop.md"
+    },
+    {
+      "id": "KU-T022",
+      "label": "达达主义（Dada）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T022__dada.md"
     },
     {
       "id": "KU-W001",
@@ -174,6 +531,55 @@
       "type": "work",
       "status": "externally_verified",
       "file": "03-knowledge/units/works/KU-W007__two-cheeseburgers-with-everything-dual-hamburgers.md"
+    },
+    {
+      "id": "KU-W008",
+      "label": "《是什么使今天的生活如此美丽？》（Just what is it that makes today's homes so different, so appealing?）",
+      "type": "work",
+      "status": "source_backed",
+      "file": "03-knowledge/units/works/KU-W008__just-what-is-it-that-makes-today-s-homes-so-different-so-appealing.md"
+    },
+    {
+      "id": "KU-W009",
+      "label": "《210 个可口可乐瓶》（210 Coke Bottles）",
+      "type": "work",
+      "status": "source_backed",
+      "file": "03-knowledge/units/works/KU-W009__210-coke-bottles.md"
+    },
+    {
+      "id": "KU-W010",
+      "label": "《泉》（Fountain）",
+      "type": "work",
+      "status": "source_backed",
+      "file": "03-knowledge/units/works/KU-W010__fountain.md"
+    },
+    {
+      "id": "KU-W011",
+      "label": "《中国手姿》（Chinese Hand Gestures）",
+      "type": "work",
+      "status": "source_backed",
+      "file": "03-knowledge/units/works/KU-W011__chinese-hand-gestures.md"
+    },
+    {
+      "id": "KU-W012",
+      "label": "‘烦着呢，别理我’文化衫（Slogan T-shirt）",
+      "type": "work",
+      "status": "source_backed",
+      "file": "03-knowledge/units/works/KU-W012__slogan-t-shirt.md"
+    },
+    {
+      "id": "KU-W013",
+      "label": "《八里桥市场》（Baliqiao Market）",
+      "type": "work",
+      "status": "source_backed",
+      "file": "03-knowledge/units/works/KU-W013__baliqiao-market.md"
+    },
+    {
+      "id": "KU-W014",
+      "label": "《电椅》／《自杀者》系列（Electric Chair / Suicide series）",
+      "type": "work",
+      "status": "source_backed",
+      "file": "03-knowledge/units/works/KU-W014__electric-chair-suicide-series.md"
     }
   ],
   "links": [
@@ -330,37 +736,346 @@
       "predicate": "has_subject",
       "note": "论文主题为西方波普视觉语言",
       "source_id": "S04"
+    },
+    {
+      "source": "KU-W010",
+      "target": "KU-P006",
+      "predicate": "created_by",
+      "note": "杜尚创作《泉》",
+      "source_id": "S17"
+    },
+    {
+      "source": "KU-W010",
+      "target": "KU-T022",
+      "predicate": "instantiates",
+      "note": "《泉》为达达主义现成品的例证",
+      "source_id": "S17"
+    },
+    {
+      "source": "KU-T022",
+      "target": "KU-T010",
+      "predicate": "predecessor_of",
+      "note": "达达为波普／新波普的前史",
+      "source_id": "S17"
+    },
+    {
+      "source": "KU-T010",
+      "target": "KU-T022",
+      "predicate": "successor_of",
+      "note": "新波普为达达—波普链条的当代延续",
+      "source_id": "S17"
+    },
+    {
+      "source": "KU-P007",
+      "target": "KU-T015",
+      "predicate": "introduced_by",
+      "note": "桑塔格提出新感觉",
+      "source_id": "S15"
+    },
+    {
+      "source": "KU-PUB005",
+      "target": "KU-P007",
+      "predicate": "author_of",
+      "note": "《一种文化和新感性》作者为桑塔格",
+      "source_id": "S15"
+    },
+    {
+      "source": "KU-T015",
+      "target": "KU-PUB005",
+      "predicate": "derived_from",
+      "note": "新感觉概念出自该论文",
+      "source_id": "S15"
+    },
+    {
+      "source": "KU-PUB004",
+      "target": "KU-P003",
+      "predicate": "author_of",
+      "note": "阿洛维为《流行文化与波普艺术》作者",
+      "source_id": "S16"
+    },
+    {
+      "source": "KU-T014",
+      "target": "KU-PUB004",
+      "predicate": "derived_from",
+      "note": "流行文化定义出自阿洛维该文",
+      "source_id": "S16"
+    },
+    {
+      "source": "KU-T011",
+      "target": "KU-PL003",
+      "predicate": "located_at",
+      "note": "蒂基源于波利尼西亚",
+      "source_id": "S14"
+    },
+    {
+      "source": "KU-T011",
+      "target": "KU-T013",
+      "predicate": "instantiates",
+      "note": "美国蒂基是文化挪用的例证",
+      "source_id": "S14"
+    },
+    {
+      "source": "KU-T012",
+      "target": "KU-P012",
+      "predicate": "introduced_by",
+      "note": "模因概念由道金斯提出",
+      "source_id": "S14"
+    },
+    {
+      "source": "KU-PR004",
+      "target": "KU-T012",
+      "predicate": "operationalizes",
+      "note": "模因式传播是模因理论的操作化",
+      "source_id": "S14"
+    },
+    {
+      "source": "KU-W008",
+      "target": "KU-P002",
+      "predicate": "created_by",
+      "note": "汉密尔顿创作 1956 拼贴",
+      "source_id": "S23"
+    },
+    {
+      "source": "KU-W008",
+      "target": "KU-T018",
+      "predicate": "instantiates",
+      "note": "该作品为拼贴集成手法例证",
+      "source_id": "S23"
+    },
+    {
+      "source": "KU-W010",
+      "target": "KU-T017",
+      "predicate": "instantiates",
+      "note": "《泉》为挪用现成物例证",
+      "source_id": "S17"
+    },
+    {
+      "source": "KU-W011",
+      "target": "KU-P015",
+      "predicate": "created_by",
+      "note": "李路明创作《中国手姿》",
+      "source_id": "S24"
+    },
+    {
+      "source": "KU-W012",
+      "target": "KU-P016",
+      "predicate": "created_by",
+      "note": "孔永谦创作文化衫",
+      "source_id": "S24"
+    },
+    {
+      "source": "KU-W011",
+      "target": "KU-T021",
+      "predicate": "instantiates",
+      "note": "《中国手姿》为中国波普例证",
+      "source_id": "S24"
+    },
+    {
+      "source": "KU-W012",
+      "target": "KU-T021",
+      "predicate": "instantiates",
+      "note": "文化衫为中国波普例证",
+      "source_id": "S24"
+    },
+    {
+      "source": "KU-W011",
+      "target": "KU-PR003",
+      "predicate": "uses_procedure",
+      "note": "巨幅放大欲望图像",
+      "source_id": "S24"
+    },
+    {
+      "source": "KU-W009",
+      "target": "KU-PR003",
+      "predicate": "uses_procedure",
+      "note": "可口可乐瓶以排列组合传达理念",
+      "source_id": "S19"
+    },
+    {
+      "source": "KU-T006",
+      "target": "KU-PUB001",
+      "predicate": "derived_from",
+      "note": "波普策略出自《波普之路》",
+      "source_id": "S13"
+    },
+    {
+      "source": "KU-T007",
+      "target": "KU-T021",
+      "predicate": "variant_of",
+      "note": "政治波普为中国波普别称",
+      "source_id": "S13"
+    },
+    {
+      "source": "KU-T008",
+      "target": "KU-T021",
+      "predicate": "variant_of",
+      "note": "艳俗艺术为波普在中国的重要形式",
+      "source_id": "S13"
+    },
+    {
+      "source": "KU-T009",
+      "target": "KU-PUB003",
+      "predicate": "derived_from",
+      "note": "后现代性起源论出自柳淳风该文",
+      "source_id": "S15"
+    },
+    {
+      "source": "KU-T016",
+      "target": "KU-PUB008",
+      "predicate": "derived_from",
+      "note": "装饰图形概念出自刘曼论文",
+      "source_id": "S22"
+    },
+    {
+      "source": "KU-T017",
+      "target": "KU-PUB007",
+      "predicate": "derived_from",
+      "note": "挪用手法出自李木子该文",
+      "source_id": "S25"
+    },
+    {
+      "source": "KU-T018",
+      "target": "KU-PUB007",
+      "predicate": "derived_from",
+      "note": "拼贴集成手法出自李木子该文",
+      "source_id": "S25"
+    },
+    {
+      "source": "KU-T019",
+      "target": "KU-PUB007",
+      "predicate": "derived_from",
+      "note": "机械复制手法出自李木子该文",
+      "source_id": "S25"
+    },
+    {
+      "source": "KU-T020",
+      "target": "KU-I005",
+      "predicate": "instantiates",
+      "note": "Archigram 为波普建筑讨论案例",
+      "source_id": "S23"
+    },
+    {
+      "source": "KU-PL001",
+      "target": "KU-I002",
+      "predicate": "located_at",
+      "note": "独立小组位于伦敦",
+      "source_id": "S02"
+    },
+    {
+      "source": "KU-PL004",
+      "target": "KU-T016",
+      "predicate": "located_at",
+      "note": "装饰图形调研在北京艺术区",
+      "source_id": "S22"
+    },
+    {
+      "source": "KU-PL005",
+      "target": "KU-T021",
+      "predicate": "located_at",
+      "note": "中国波普的生成语境在中国",
+      "source_id": "S25"
+    },
+    {
+      "source": "KU-E002",
+      "target": "KU-E001",
+      "predicate": "predecessor_of",
+      "note": "1985 巡展 precede 1986 波普热",
+      "source_id": "S08"
+    },
+    {
+      "source": "KU-E001",
+      "target": "KU-T021",
+      "predicate": "instantiates",
+      "note": "1986 波普热为中国波普传播节点",
+      "source_id": "S08"
+    },
+    {
+      "source": "KU-PR002",
+      "target": "KU-W008",
+      "predicate": "operationalized_by",
+      "note": "拼贴手法在 1956 拼贴中操作化",
+      "source_id": "S23"
+    },
+    {
+      "source": "KU-T017",
+      "target": "KU-W010",
+      "predicate": "exemplified_by",
+      "note": "《泉》例证挪用手法",
+      "source_id": "S17"
+    },
+    {
+      "source": "KU-T018",
+      "target": "KU-W006",
+      "predicate": "exemplified_by",
+      "note": "韦塞尔曼集合艺术例证拼贴集成",
+      "source_id": "S25"
+    },
+    {
+      "source": "KU-T019",
+      "target": "KU-T003",
+      "predicate": "instantiates",
+      "note": "机械复制以丝网印刷为工艺实现",
+      "source_id": "S25"
+    },
+    {
+      "source": "KU-PUB001",
+      "target": "KU-PL005",
+      "predicate": "has_subject",
+      "note": "《波普之路》讨论中国波普",
+      "source_id": "S13"
+    },
+    {
+      "source": "KU-PUB006",
+      "target": "KU-PL005",
+      "predicate": "has_subject",
+      "note": "《中国式波普》主题为中国波普",
+      "source_id": "S24"
+    },
+    {
+      "source": "KU-PUB007",
+      "target": "KU-PL005",
+      "predicate": "has_subject",
+      "note": "《中国波普》主题为中国波普",
+      "source_id": "S25"
     }
   ],
   "stats": {
     "by_type": {
-      "event": 1,
-      "institution": 2,
-      "person": 5,
-      "procedure": 1,
+      "event": 3,
+      "institution": 5,
+      "person": 17,
+      "place": 5,
+      "procedure": 4,
       "archive": 3,
-      "term": 5,
-      "work": 7
+      "publication": 9,
+      "term": 22,
+      "work": 14
     },
     "by_status": {
-      "source_backed": 14,
+      "source_backed": 72,
       "externally_verified": 8,
       "partially_verified": 2
     },
     "by_predicate": {
-      "created_by": 3,
-      "located_at": 7,
-      "instantiates": 2,
-      "uses_procedure": 1,
-      "introduced_by": 3,
-      "derived_from": 1,
-      "author_of": 2,
-      "has_subject": 2,
-      "cited_by": 1
+      "created_by": 7,
+      "located_at": 11,
+      "instantiates": 11,
+      "uses_procedure": 3,
+      "introduced_by": 5,
+      "derived_from": 9,
+      "author_of": 4,
+      "has_subject": 5,
+      "cited_by": 1,
+      "predecessor_of": 2,
+      "successor_of": 1,
+      "operationalizes": 1,
+      "variant_of": 2,
+      "operationalized_by": 1,
+      "exemplified_by": 2
     },
     "relation_status": {
-      "formal": 22,
-      "pending": 11
+      "formal": 65,
+      "pending": 27
     }
   }
 }
