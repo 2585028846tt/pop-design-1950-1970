@@ -254,6 +254,7 @@ main{flex:1;position:relative;min-height:0}
       <div class="grapharea" id="grapharea">
         <div class="glabel">SCATTER · FORCE-DIRECTED · LIVE<small>知识元语义网络 / 力导向散点</small></div>
         <div class="graphbtns">
+          <button id="playToggle" title="暂停/继续布局动画">❚❚</button>
           <button id="zoomIn" title="放大">＋</button>
           <button id="zoomOut" title="缩小">－</button>
           <button id="reset" title="重置视图">⟲</button>
@@ -511,7 +512,10 @@ function render(){
   DATA.nodes.forEach(n=>n.el.setAttribute('transform',`translate(${n.x},${n.y})`));
   vp.setAttribute('transform',`translate(${tx},${ty}) scale(${scale})`);
 }
+let animOn=true, running=false, calmFrames=0;
 function tick(){
+  if(!animOn){running=false;return;}          // 用户暂停：停止推进，保留画面
+  let energy=0;
   for(let i=0;i<DATA.nodes.length;i++)for(let j=i+1;j<DATA.nodes.length;j++){
     const a=DATA.nodes[i],b=DATA.nodes[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy||1,d=Math.sqrt(d2);
     const f=K*K/d2,fx=f*dx/d,fy=f*dy/d;a.vx+=fx;a.vy+=fy;b.vx-=fx;b.vy-=fy;
@@ -522,21 +526,30 @@ function tick(){
   DATA.nodes.forEach(n=>{
     n.vx+=(W/2-n.x)*0.0018;n.vy+=(H/2-n.y)*0.0018;
     n.vx*=0.86;n.vy*=0.86;
+    energy+=n.vx*n.vx+n.vy*n.vy;
     if(!n.fixed){n.x+=n.vx;n.y+=n.vy;}
     n.x=Math.max(16,Math.min(W-16,n.x));n.y=Math.max(16,Math.min(H-16,n.y));
   });
-  render();requestAnimationFrame(tick);
+  render();
+  // 能量足够低且无人拖拽时自动静止，之后按需唤醒
+  if(energy<0.6 && !dragNode) calmFrames++; else calmFrames=0;
+  if(calmFrames>45){running=false;return;}   // 停止循环，节点保持当前位置
+  requestAnimationFrame(tick);
+}
+function wake(){ // 唤醒布局：重新进入动画循环
+  calmFrames=0;
+  if(animOn && !running){running=true;requestAnimationFrame(tick);}
 }
 function resize(){W=area.clientWidth;H=area.clientHeight;}
-window.addEventListener('resize',()=>{resize();});
-resize();tick();
+window.addEventListener('resize',()=>{resize();wake();});
+resize(); running=true; requestAnimationFrame(tick);   // 首次入场：动画到稳定后自行停止
 
 /* interactions */
 let dragNode=null,pan=false,px=0,py=0;
 function bindNode(n,g){
-  g.addEventListener('pointerdown',e=>{e.stopPropagation();dragNode=n;n.fixed=true;g.setPointerCapture(e.pointerId);});
-  g.addEventListener('pointermove',e=>{if(dragNode===n){const p=toLocal(e);n.x=p.x;n.y=p.y;}});
-  g.addEventListener('pointerup',e=>{if(dragNode===n){n.fixed=false;dragNode=null;}});
+  g.addEventListener('pointerdown',e=>{e.stopPropagation();dragNode=n;n.fixed=true;wake();g.setPointerCapture(e.pointerId);});
+  g.addEventListener('pointermove',e=>{if(dragNode===n){const p=toLocal(e);n.x=p.x;n.y=p.y;render();}});
+  g.addEventListener('pointerup',e=>{if(dragNode===n){n.fixed=false;dragNode=null;wake();}});
   g.addEventListener('mouseenter',()=>highlight(n,true));
   g.addEventListener('mouseleave',()=>highlight(n,false));
   g.addEventListener('click',e=>{e.stopPropagation();if(!moved)openDrawer(n);});
@@ -555,6 +568,14 @@ function toLocal(e){const r=svg.getBoundingClientRect();return{x:(e.clientX-r.le
 document.getElementById('zoomIn').onclick=()=>{scale=Math.min(3,scale*1.2);render();};
 document.getElementById('zoomOut').onclick=()=>{scale=Math.max(.35,scale/1.2);render();};
 document.getElementById('reset').onclick=()=>{scale=1;tx=0;ty=0;render();};
+const playBtn=document.getElementById('playToggle');
+playBtn.onclick=()=>{
+  animOn=!animOn;
+  playBtn.textContent=animOn?'❚❚':'▶';
+  playBtn.style.color=animOn?'var(--cyan)':'var(--txt2)';
+  playBtn.title=animOn?'暂停布局动画':'继续布局动画';
+  if(animOn) wake(); else running=false;
+};
 
 function highlight(n,on){
   const nei=new Set([n.id]);DATA.links.forEach(l=>{if(l.source===n.id)nei.add(l.target);if(l.target===n.id)nei.add(l.source);});
@@ -572,6 +593,7 @@ function applyFilter(){
     const s=l._s,t=l._t;const vis=s&&t&&s.el.style.display!=='none'&&t.el.style.display!=='none';
     l.el.style.display=vis?'':'none';
   });
+  wake();  // 筛选后重新布局，让可见节点重新聚拢
 }
 document.getElementById('search').addEventListener('input',applyFilter);
 
