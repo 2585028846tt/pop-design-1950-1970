@@ -1,0 +1,366 @@
+{
+  "meta": {
+    "topic": "波普设计的视觉语言与形式转译（1950—1970）",
+    "ku_count": 24,
+    "relation_count": 22,
+    "pending_count": 11,
+    "source_count": 12
+  },
+  "nodes": [
+    {
+      "id": "KU-E001",
+      "label": "1986年'波普热'（1986 'Pop Heat' in China）",
+      "type": "event",
+      "status": "source_backed",
+      "file": "03-knowledge/units/events/KU-E001__1986-pop-heat-in-china.md"
+    },
+    {
+      "id": "KU-I001",
+      "label": "纽约现代艺术博物馆（The Museum of Modern Art (MoMA)）",
+      "type": "institution",
+      "status": "externally_verified",
+      "file": "03-knowledge/units/institutions/KU-I001__the-museum-of-modern-art-moma.md"
+    },
+    {
+      "id": "KU-I002",
+      "label": "独立小组（The Independent Group）",
+      "type": "institution",
+      "status": "source_backed",
+      "file": "03-knowledge/units/institutions/KU-I002__the-independent-group.md"
+    },
+    {
+      "id": "KU-P001",
+      "label": "安迪·沃霍尔（Andy Warhol）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P001__andy-warhol.md"
+    },
+    {
+      "id": "KU-P002",
+      "label": "理查德·汉密尔顿（Richard Hamilton）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P002__richard-hamilton.md"
+    },
+    {
+      "id": "KU-P003",
+      "label": "劳伦斯·阿洛维（Lawrence Alloway）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P003__lawrence-alloway.md"
+    },
+    {
+      "id": "KU-P004",
+      "label": "托马斯·克洛（Thomas Crow）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P004__thomas-crow.md"
+    },
+    {
+      "id": "KU-P005",
+      "label": "让·鲍德里亚（Jean Baudrillard）",
+      "type": "person",
+      "status": "source_backed",
+      "file": "03-knowledge/units/persons/KU-P005__jean-baudrillard.md"
+    },
+    {
+      "id": "KU-PR001",
+      "label": "丝网印刷工艺（silkscreen printing）",
+      "type": "procedure",
+      "status": "source_backed",
+      "file": "03-knowledge/units/procedures/KU-PR001__silkscreen-printing.md"
+    },
+    {
+      "id": "KU-A001",
+      "label": "《什么是波普艺术？》访谈（'What is Pop Art?' (Swenson interview)）",
+      "type": "archive",
+      "status": "source_backed",
+      "file": "03-knowledge/units/publications/KU-A001__what-is-pop-art-swenson-interview.md"
+    },
+    {
+      "id": "KU-A002",
+      "label": "《消费社会》（La société de consommation / The Consumer Society）",
+      "type": "archive",
+      "status": "source_backed",
+      "file": "03-knowledge/units/publications/KU-A002__la-soci-t-de-consommation-the-consumer-society.md"
+    },
+    {
+      "id": "KU-A003",
+      "label": "《大众文化中的现代艺术》（Modern Art in the Common Culture）",
+      "type": "archive",
+      "status": "source_backed",
+      "file": "03-knowledge/units/publications/KU-A003__modern-art-in-the-common-culture.md"
+    },
+    {
+      "id": "KU-T001",
+      "label": "波普艺术（Pop Art）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T001__pop-art.md"
+    },
+    {
+      "id": "KU-T002",
+      "label": "符号价值（symbolic value）",
+      "type": "term",
+      "status": "partially_verified",
+      "file": "03-knowledge/units/terms/KU-T002__symbolic-value.md"
+    },
+    {
+      "id": "KU-T003",
+      "label": "丝网印刷（silkscreen）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T003__silkscreen.md"
+    },
+    {
+      "id": "KU-T004",
+      "label": "消费社会（consumer society）",
+      "type": "term",
+      "status": "partially_verified",
+      "file": "03-knowledge/units/terms/KU-T004__consumer-society.md"
+    },
+    {
+      "id": "KU-T005",
+      "label": "视觉语言（visual language）",
+      "type": "term",
+      "status": "source_backed",
+      "file": "03-knowledge/units/terms/KU-T005__visual-language.md"
+    },
+    {
+      "id": "KU-W001",
+      "label": "坎贝尔汤罐头（Campbell's Soup Cans）",
+      "type": "work",
+      "status": "externally_verified",
+      "file": "03-knowledge/units/works/KU-W001__campbell-s-soup-cans.md"
+    },
+    {
+      "id": "KU-W002",
+      "label": "金色玛丽莲·梦露（Gold Marilyn Monroe）",
+      "type": "work",
+      "status": "externally_verified",
+      "file": "03-knowledge/units/works/KU-W002__gold-marilyn-monroe.md"
+    },
+    {
+      "id": "KU-W003",
+      "label": "室内（Interior）",
+      "type": "work",
+      "status": "externally_verified",
+      "file": "03-knowledge/units/works/KU-W003__interior.md"
+    },
+    {
+      "id": "KU-W004",
+      "label": "F-111（F-111）",
+      "type": "work",
+      "status": "externally_verified",
+      "file": "03-knowledge/units/works/KU-W004__f-111.md"
+    },
+    {
+      "id": "KU-W005",
+      "label": "溺水的女孩（Drowning Girl）",
+      "type": "work",
+      "status": "externally_verified",
+      "file": "03-knowledge/units/works/KU-W005__drowning-girl.md"
+    },
+    {
+      "id": "KU-W006",
+      "label": "静物第30号（Still Life #30）",
+      "type": "work",
+      "status": "externally_verified",
+      "file": "03-knowledge/units/works/KU-W006__still-life-30.md"
+    },
+    {
+      "id": "KU-W007",
+      "label": "两个芝士汉堡，加一切（Two Cheeseburgers, with Everything (Dual Hamburgers)）",
+      "type": "work",
+      "status": "externally_verified",
+      "file": "03-knowledge/units/works/KU-W007__two-cheeseburgers-with-everything-dual-hamburgers.md"
+    }
+  ],
+  "links": [
+    {
+      "source": "KU-W001",
+      "target": "KU-P001",
+      "predicate": "created_by",
+      "note": "馆藏著录明确作者",
+      "source_id": "S03"
+    },
+    {
+      "source": "KU-W002",
+      "target": "KU-P001",
+      "predicate": "created_by",
+      "note": "馆藏著录明确作者",
+      "source_id": "S03"
+    },
+    {
+      "source": "KU-W003",
+      "target": "KU-P002",
+      "predicate": "created_by",
+      "note": "馆藏著录明确作者",
+      "source_id": "S03"
+    },
+    {
+      "source": "KU-W007",
+      "target": "KU-I001",
+      "predicate": "located_at",
+      "note": "馆藏于 MoMA",
+      "source_id": "S03"
+    },
+    {
+      "source": "KU-W001",
+      "target": "KU-I001",
+      "predicate": "located_at",
+      "note": "馆藏于 MoMA",
+      "source_id": "S03"
+    },
+    {
+      "source": "KU-W002",
+      "target": "KU-I001",
+      "predicate": "located_at",
+      "note": "馆藏于 MoMA",
+      "source_id": "S03"
+    },
+    {
+      "source": "KU-W003",
+      "target": "KU-I001",
+      "predicate": "located_at",
+      "note": "馆藏于 MoMA",
+      "source_id": "S03"
+    },
+    {
+      "source": "KU-W004",
+      "target": "KU-I001",
+      "predicate": "located_at",
+      "note": "馆藏于 MoMA",
+      "source_id": "S03"
+    },
+    {
+      "source": "KU-W005",
+      "target": "KU-I001",
+      "predicate": "located_at",
+      "note": "馆藏于 MoMA",
+      "source_id": "S03"
+    },
+    {
+      "source": "KU-W006",
+      "target": "KU-I001",
+      "predicate": "located_at",
+      "note": "馆藏于 MoMA",
+      "source_id": "S03"
+    },
+    {
+      "source": "KU-W002",
+      "target": "KU-T003",
+      "predicate": "instantiates",
+      "note": "材质为丝网印刷，例证该工艺",
+      "source_id": "S03"
+    },
+    {
+      "source": "KU-W003",
+      "target": "KU-T003",
+      "predicate": "instantiates",
+      "note": "Screenprint，例证该工艺",
+      "source_id": "S03"
+    },
+    {
+      "source": "KU-W002",
+      "target": "KU-PR001",
+      "predicate": "uses_procedure",
+      "note": "材质明确为 Silkscreen ink",
+      "source_id": "S03"
+    },
+    {
+      "source": "KU-T001",
+      "target": "KU-P003",
+      "predicate": "introduced_by",
+      "note": "脚注载阿洛维被归为命名者",
+      "source_id": "S01"
+    },
+    {
+      "source": "KU-T002",
+      "target": "KU-P005",
+      "predicate": "introduced_by",
+      "note": "符号价值出自主人公理论文本",
+      "source_id": "S09"
+    },
+    {
+      "source": "KU-T004",
+      "target": "KU-A002",
+      "predicate": "derived_from",
+      "note": "消费社会概念出自《消费社会》",
+      "source_id": "S09"
+    },
+    {
+      "source": "KU-T004",
+      "target": "KU-P005",
+      "predicate": "introduced_by",
+      "note": "同上，反向以 introducer_of 投影",
+      "source_id": "S09"
+    },
+    {
+      "source": "KU-P004",
+      "target": "KU-A003",
+      "predicate": "author_of",
+      "note": "克洛为该书作者",
+      "source_id": "S10"
+    },
+    {
+      "source": "KU-P005",
+      "target": "KU-A002",
+      "predicate": "author_of",
+      "note": "鲍德里亚为该书作者",
+      "source_id": "S09"
+    },
+    {
+      "source": "KU-A001",
+      "target": "KU-P001",
+      "predicate": "has_subject",
+      "note": "访谈主体为沃霍尔",
+      "source_id": "S01"
+    },
+    {
+      "source": "KU-A003",
+      "target": "KU-A003",
+      "predicate": "cited_by",
+      "note": "夏天评述引用克洛著作",
+      "source_id": "S06"
+    },
+    {
+      "source": "KU-T005",
+      "target": "KU-A002",
+      "predicate": "has_subject",
+      "note": "论文主题为西方波普视觉语言",
+      "source_id": "S04"
+    }
+  ],
+  "stats": {
+    "by_type": {
+      "event": 1,
+      "institution": 2,
+      "person": 5,
+      "procedure": 1,
+      "archive": 3,
+      "term": 5,
+      "work": 7
+    },
+    "by_status": {
+      "source_backed": 14,
+      "externally_verified": 8,
+      "partially_verified": 2
+    },
+    "by_predicate": {
+      "created_by": 3,
+      "located_at": 7,
+      "instantiates": 2,
+      "uses_procedure": 1,
+      "introduced_by": 3,
+      "derived_from": 1,
+      "author_of": 2,
+      "has_subject": 2,
+      "cited_by": 1
+    },
+    "relation_status": {
+      "formal": 22,
+      "pending": 11
+    }
+  }
+}

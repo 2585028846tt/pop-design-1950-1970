@@ -1,0 +1,34 @@
+﻿relation_id,subject_ku_id,object_ku_id,predicate,time,role,scope,origin,status,source_id,source_span,source_file,note
+R001,KU-W001,KU-P001,created_by,,,专题语境,source,formal,S03,page 1,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/02_MoMA波普作品精选.md,馆藏著录明确作者
+R002,KU-W002,KU-P001,created_by,,,专题语境,source,formal,S03,page 7,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/02_MoMA波普作品精选.md,馆藏著录明确作者
+R003,KU-W003,KU-P002,created_by,,,专题语境,source,formal,S03,page 2,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/02_MoMA波普作品精选.md,馆藏著录明确作者
+R004,KU-W004,KU-P004,influenced,,,专题语境,source,pending,S02,page 2,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/03_汉密尔顿 1957 年波普定义.md,Graham-Dixon 提及 F-111；克洛影响关系为候选，待证
+R005,KU-W005,KU-P003,influenced,,,专题语境,source,pending,S02,page 2,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/03_汉密尔顿 1957 年波普定义.md,同属波普语境，直接证据不足
+R006,KU-W006,KU-P001,influenced,,,专题语境,source,pending,S03,page 4,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/02_MoMA波普作品精选.md,商品物件主题相近，非直接因果
+R007,KU-W007,KU-I001,located_at,,,专题语境,source,formal,S03,page 6,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/02_MoMA波普作品精选.md,馆藏于 MoMA
+R008,KU-W001,KU-I001,located_at,,,专题语境,source,formal,S03,page 1,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/02_MoMA波普作品精选.md,馆藏于 MoMA
+R009,KU-W002,KU-I001,located_at,,,专题语境,source,formal,S03,page 7,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/02_MoMA波普作品精选.md,馆藏于 MoMA
+R010,KU-W003,KU-I001,located_at,,,专题语境,source,formal,S03,page 2,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/02_MoMA波普作品精选.md,馆藏于 MoMA
+R011,KU-W004,KU-I001,located_at,,,专题语境,source,formal,S03,page 3,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/02_MoMA波普作品精选.md,馆藏于 MoMA
+R012,KU-W005,KU-I001,located_at,,,专题语境,source,formal,S03,page 5,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/02_MoMA波普作品精选.md,馆藏于 MoMA
+R013,KU-W006,KU-I001,located_at,,,专题语境,source,formal,S03,page 4,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/02_MoMA波普作品精选.md,馆藏于 MoMA
+R014,KU-W002,KU-T003,instantiates,,,专题语境,source,formal,S03,page 7,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/02_MoMA波普作品精选.md,材质为丝网印刷，例证该工艺
+R015,KU-W003,KU-T003,instantiates,,,专题语境,source,formal,S03,page 2,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/02_MoMA波普作品精选.md,Screenprint，例证该工艺
+R016,KU-W001,KU-T004,has_subject,,,专题语境,source,pending,S03,page 1,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/02_MoMA波普作品精选.md,日常商品题材，与消费社会语境相连但非直接陈述
+R017,KU-W001,KU-PR001,uses_procedure,,,专题语境,source,pending,S01,访谈行 412-432,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/01_Gene Swenson 采访安迪·沃霍尔：《What is Pop Art》.md,访谈讨论汤罐头与丝网，但未直连该作品工艺
+R018,KU-W002,KU-PR001,uses_procedure,,,专题语境,source,formal,S03,page 7,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/02_MoMA波普作品精选.md,材质明确为 Silkscreen ink
+R019,KU-T001,KU-P003,introduced_by,,,专题语境,source,formal,S01,行 248-254,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/01_Gene Swenson 采访安迪·沃霍尔：《What is Pop Art》.md,脚注载阿洛维被归为命名者
+R020,KU-T001,KU-P002,introduced_by,,,专题语境,source,pending,S02,page 1,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/03_汉密尔顿 1957 年波普定义.md,定义不等于命名，标待证以免误连
+R021,KU-T001,KU-I002,part_of,,,专题语境,source,pending,S01,行 248-254,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/01_Gene Swenson 采访安迪·沃霍尔：《What is Pop Art》.md,术语源于独立小组讨论语境
+R022,KU-T002,KU-P005,introduced_by,,,专题语境,source,formal,S09,上册章节,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/02-源流与生成语境/12_鲍德里亚《消费社会》第4版/鲍德里亚《消费社会》第4版_上册.md,符号价值出自主人公理论文本
+R023,KU-T002,KU-A002,derived_from,,,专题语境,source,pending,S05,引言段,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/03-形式语言与符号机制/04_符号价值语境下的波普艺术再思考.md,二手应用，非原典直接定义
+R024,KU-T004,KU-A002,derived_from,,,专题语境,source,formal,S09,上册章节,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/02-源流与生成语境/12_鲍德里亚《消费社会》第4版/鲍德里亚《消费社会》第4版_上册.md,消费社会概念出自《消费社会》
+R025,KU-T004,KU-P005,introduced_by,,,专题语境,source,formal,S09,上册章节,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/02-源流与生成语境/12_鲍德里亚《消费社会》第4版/鲍德里亚《消费社会》第4版_上册.md,同上，反向以 introducer_of 投影
+R026,KU-P004,KU-A003,author_of,,,专题语境,external,formal,S10,上册书名页,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/02-源流与生成语境/13_托马斯·克洛《大众文化中的现代艺术》/托马斯·克洛《大众文化中的现代艺术》_上册.md,克洛为该书作者
+R027,KU-P005,KU-A002,author_of,,,专题语境,source,formal,S09,上册书名页,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/02-源流与生成语境/12_鲍德里亚《消费社会》第4版/鲍德里亚《消费社会》第4版_上册.md,鲍德里亚为该书作者
+R028,KU-A001,KU-P001,has_subject,,,专题语境,source,formal,S01,全篇,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/01_Gene Swenson 采访安迪·沃霍尔：《What is Pop Art》.md,访谈主体为沃霍尔
+R029,KU-A003,KU-A003,cited_by,,,专题语境,source,formal,S06,内容提要,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/02-源流与生成语境/04_波普中的“地方文化”——论托马斯·克洛的波普研究-夏天.md,夏天评述引用克洛著作
+R030,KU-E001,KU-T001,influenced,,,专题语境,source,pending,S08,摘要,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/05-中国语境与传播/01_1986年“波普热”前后的媒介意识_王志亮.md,波普热与术语传播相关，因果待证
+R031,KU-P003,KU-I002,member_of,,,专题语境,source,pending,S01,行 248-254,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/01_Gene Swenson 采访安迪·沃霍尔：《What is Pop Art》.md,脚注关联独立小组，成员身份待外部核
+R032,KU-P002,KU-I002,member_of,,,专题语境,source,pending,S02,page 2,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/01-一手文献与图像著录/03_汉密尔顿 1957 年波普定义.md,语境关联，成员身份待外部核
+R033,KU-T005,KU-A002,has_subject,,,专题语境,source,formal,S04,摘要,C:/Users/陶晓宇/Desktop/波普设计的视觉语言与形式转译（1950—1970）波普文化专题知识库/03-形式语言与符号机制/11_浅析西方波普艺术的视觉语言-黎海南.md,论文主题为西方波普视觉语言

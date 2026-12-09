@@ -1,0 +1,31 @@
+{
+  "by_type": {
+    "event": 1,
+    "institution": 2,
+    "person": 5,
+    "procedure": 1,
+    "archive": 3,
+    "term": 5,
+    "work": 7
+  },
+  "by_status": {
+    "source_backed": 14,
+    "externally_verified": 8,
+    "partially_verified": 2
+  },
+  "by_predicate": {
+    "created_by": 3,
+    "located_at": 7,
+    "instantiates": 2,
+    "uses_procedure": 1,
+    "introduced_by": 3,
+    "derived_from": 1,
+    "author_of": 2,
+    "has_subject": 2,
+    "cited_by": 1
+  },
+  "relation_status": {
+    "formal": 22,
+    "pending": 11
+  }
+}
