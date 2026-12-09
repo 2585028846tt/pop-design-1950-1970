@@ -10,7 +10,9 @@
 
 | 入口 | 说明 |
 |---|---|
-| [REPORT.md](REPORT.md) | 建设报告（四模块：来源数量／制作流程／标准体系／成果评估） |
+| [REPORT.md](REPORT.md) | 建设报告（与 Word 交付版同稿，四模块／五表／两张局部高清子图） |
+| [deliverables/波普设计知识库建设报告.docx](deliverables/波普设计知识库建设报告.docx) | 可打印 Word 报告（最终交付版） |
+| [deliverables/波普设计知识库建设报告-表格汇总.xlsx](deliverables/波普设计知识库建设报告-表格汇总.xlsx) | 报告表格汇总（Excel） |
 | [01-rules/](01-rules/) | 规则契约：9 类 KU、字段、44 谓词、证据 9 列、八原则七步契约 |
 | [02-sources/registry.csv](02-sources/registry.csv) | 来源登记（29 条，S01–S29） |
 | [02-sources/fulltext/](02-sources/fulltext/) | 48 份来源全文 MD（含 OCR 版本） |
@@ -29,7 +31,12 @@
 
 ## 工作台页面
 
-开启 GitHub Pages（Settings → Pages → Deploy from a branch → main / root）后，访问：
+GitHub Pages 已开启（Settings → Pages → Deploy from a branch → main / root）。仓库首页自动跳转到工作台：
+
+`https://2585028846tt.github.io/pop-design-1950-1970/`
+
+工作台直达地址：
+
 `https://2585028846tt.github.io/pop-design-1950-1970/gallery/`
 
 ## 设计说明
@@ -38,3 +45,4 @@
 - 状态诚实：OCR 来源无逐页锚点，上限 `partially_verified`；pending 边不进正式统计；不臆造页码。
 - 视觉语法：MoMA 7 件作品按三层观看／四类陈述／四证记录留档。
 - PDF 原件因体积过大不入库，全文以同名 MD 形式保存于 `02-sources/fulltext/`。
+- 交付同步：`REPORT.md` 与 `deliverables/` 内 Word 报告为同一最终稿；纸面报告只保留两张核心关联子图，全景网络在线查看。
